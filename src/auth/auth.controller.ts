@@ -1,7 +1,8 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post, Request, UseGuards } from '@nestjs/common';
 import { LoginDto } from './dtos/login.dto';
 import { RegisterDto } from './dtos/register.dto';
 import { AuthService } from './auth.service';
+import { AuthGuard } from './auth.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -15,5 +16,11 @@ export class AuthController {
     @Post('register')
     async register(@Body() body:RegisterDto) {
         return await this.authService.register(body);
+    }
+
+    @UseGuards(AuthGuard)
+    @Get('me')
+    async me(@Request() request) {
+        return request.user;
     }
 }

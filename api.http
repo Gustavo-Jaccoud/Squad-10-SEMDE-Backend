@@ -1,4 +1,5 @@
 @baseUrl = http://localhost:3000/api
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImFkYWFkMDg0LWQwMjctNGYyMy04N2U3LTkwZWM5ZTUzMTMxNiIsIm5hbWUiOiJndXN0YXZvIGNhdWEiLCJlbWFpbCI6Imd1c3Rhdm8yQGV4YW1wbGUuY29tIiwiaWF0IjoxNzU2NDAyODQxLCJleHAiOjE3NTY0MDY0NDF9.IcaL1T7vTwWA4ooI3O-aGgENYP1JBG-9venwZwadQQs
 
 ### Criar usuário
 POST {{baseUrl}}/auth/register
@@ -9,3 +10,15 @@ Content-Type: application/json
   "email": "gustavo2@example.com",
   "password": "senha123"
 }
+
+### Login usuário
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "gustavo2@example.com",
+  "password": "senha123"
+}
+### Testar rota protegida
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
