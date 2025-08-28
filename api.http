@@ -1,0 +1,11 @@
+@baseUrl = http://localhost:3000/api
+
+### Criar usuário
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "gustavo caua",
+  "email": "gustavo2@example.com",
+  "password": "senha123"
+}
