@@ -1,5 +1,17 @@
 @baseUrl = http://localhost:3000/api
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImEwYWM4NTY2LWFjZDUtNGYzZC1iMmI5LTAxY2ZjNjE2MDc5OSIsIm5hbWUiOiJndXN0YXZvIGNhdWEiLCJlbWFpbCI6Imd1c3Rhdm8yQGV4YW1wbGUuY29tIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU2OTk3MDQ1LCJleHAiOjE3NTcwMDA2NDV9.Y5WZehxds1if5U9rv0fVNSO-Vt7GOypd9M295Im7rFE
+
+### Login e extrair token automaticamente
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "gustavo3@example.com",
+  "password": "senha123"
+}
+
+### Definir token a partir da resposta anterior
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImJlMmY4NDAyLWZiMzktNDllZC1hNjdhLTE0ZTIwMWQxNzI0OSIsIm5hbWUiOiJndXN0YXZvIGNhdWEiLCJlbWFpbCI6Imd1c3Rhdm8zQGV4YW1wbGUuY29tIiwicm9sZSI6IkFEVklTT1IiLCJpYXQiOjE3NTcwMTA2NzAsImV4cCI6MTc1NzAxNDI3MH0.tt0j8gO-yAWN8ksnrlqAgaytg4Ju4bum3jBj8JF_LB0
 
 ### Criar usuário
 POST {{baseUrl}}/auth/register
@@ -7,19 +19,11 @@ Content-Type: application/json
 
 {
   "name": "gustavo caua",
-  "email": "gustavo2@example.com",
+  "email": "gustavo3@example.com",
   "password": "senha123",
-  "role": "Admin"
+  "role": "ADVISOR"
 }
 
-### Login usuário
-POST {{baseUrl}}/auth/login
-Content-Type: application/json
-
-{
-  "email": "gustavo2@example.com",
-  "password": "senha123"
-}
 ### Testar rota protegida
 GET {{baseUrl}}/auth/me
 Authorization: Bearer {{token}}

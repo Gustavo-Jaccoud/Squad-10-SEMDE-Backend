@@ -3,6 +3,9 @@ import { LoginDto } from './dtos/login.dto';
 import { RegisterDto } from './dtos/register.dto';
 import { AuthService } from './auth.service';
 import { AuthGuard } from './auth.guard';
+import { RolesGuard } from './roles.guard';
+import { Role } from 'generated/prisma';
+import { Roles } from './decorators/roles.decorator';
 
 @Controller('auth')
 export class AuthController {
@@ -18,7 +21,8 @@ export class AuthController {
         return await this.authService.register(body);
     }
 
-    @UseGuards(AuthGuard)
+    @Roles(Role.ADMIN, Role.ADVISOR)
+    @UseGuards(AuthGuard, RolesGuard)
     @Get('me')
     async me(@Request() request) {
         return request.user;
