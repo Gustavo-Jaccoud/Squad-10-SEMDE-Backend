@@ -7,6 +7,7 @@ import { LoginDto } from './dtos/login.dto';
 import { RegisterDto } from './dtos/register.dto';
 import { UserResponseDto } from './dtos/user.response.dto';
 import { JwtService } from '@nestjs/jwt';
+import { Role } from 'generated/prisma';
 
 
 @Injectable()
@@ -31,9 +32,10 @@ export class AuthService {
         const acessToken = await this.jwtService.signAsync({ 
             id: userExists.id, 
             name: userExists.name,
-            email: userExists.email });
+            email: userExists.email,
+            role: userExists.role});
 
-        return {acessToken,};
+        return {acessToken};
         }
     
         
@@ -47,6 +49,7 @@ export class AuthService {
         if (userExists) {
             throw new  ConflictException('User already exists');
         }
+
         const hashedPassword = await bcrypt.hash(data.password, 10);
         const user = await this.prismaService.users.create({
             data: {
@@ -54,6 +57,7 @@ export class AuthService {
                 email: data.email,
                 password: hashedPassword,
                 name: data.name,
+                role: data.role,
                 createdAt: new Date(),
                 updatedAt: new Date(),
             }

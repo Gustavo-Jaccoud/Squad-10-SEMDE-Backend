@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:3000/api
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImFkYWFkMDg0LWQwMjctNGYyMy04N2U3LTkwZWM5ZTUzMTMxNiIsIm5hbWUiOiJndXN0YXZvIGNhdWEiLCJlbWFpbCI6Imd1c3Rhdm8yQGV4YW1wbGUuY29tIiwiaWF0IjoxNzU2NDAyODQxLCJleHAiOjE3NTY0MDY0NDF9.IcaL1T7vTwWA4ooI3O-aGgENYP1JBG-9venwZwadQQs
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImEwYWM4NTY2LWFjZDUtNGYzZC1iMmI5LTAxY2ZjNjE2MDc5OSIsIm5hbWUiOiJndXN0YXZvIGNhdWEiLCJlbWFpbCI6Imd1c3Rhdm8yQGV4YW1wbGUuY29tIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU2OTk3MDQ1LCJleHAiOjE3NTcwMDA2NDV9.Y5WZehxds1if5U9rv0fVNSO-Vt7GOypd9M295Im7rFE
 
 ### Criar usuário
 POST {{baseUrl}}/auth/register
@@ -8,7 +8,8 @@ Content-Type: application/json
 {
   "name": "gustavo caua",
   "email": "gustavo2@example.com",
-  "password": "senha123"
+  "password": "senha123",
+  "role": "Admin"
 }
 
 ### Login usuário
