@@ -16,13 +16,13 @@ export class AuthController {
         return await this.authService.login(body);
     }
 
+    @Roles(Role.ADMIN)
     @Post('register')
     async register(@Body() body:RegisterDto) {
         return await this.authService.register(body);
     }
 
     @Roles(Role.ADMIN, Role.ADVISOR)
-    @UseGuards(AuthGuard, RolesGuard)
     @Get('me')
     async me(@Request() request) {
         return request.user;

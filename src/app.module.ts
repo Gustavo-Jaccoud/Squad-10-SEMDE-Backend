@@ -1,10 +1,22 @@
 import { Module } from '@nestjs/common';
 import { AuthModule } from './auth/auth.module';
 import { PrismaService } from './prisma/prisma.service';
+import { APP_GUARD } from '@nestjs/core';
+import { RolesGuard } from './auth/roles.guard';
+import { AuthGuard } from './auth/auth.guard';
 
 @Module({
   imports: [AuthModule],
   controllers: [],
-  providers: [PrismaService],
+  providers: [PrismaService,
+    {
+      provide: APP_GUARD,
+      useClass: AuthGuard, 
+    },
+    {
+      provide: APP_GUARD,
+      useClass: RolesGuard, // 2º guard: autorização
+    },
+  ],
 })
 export class AppModule {}
