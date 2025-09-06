@@ -4,9 +4,10 @@ import { PrismaService } from './prisma/prisma.service';
 import { APP_GUARD } from '@nestjs/core';
 import { RolesGuard } from './auth/roles.guard';
 import { AuthGuard } from './auth/auth.guard';
+import { StateModule } from './state/state.module';
 
 @Module({
-  imports: [AuthModule],
+  imports: [AuthModule, StateModule],
   controllers: [],
   providers: [PrismaService,
     {

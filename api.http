@@ -1,12 +1,11 @@
 @baseUrl = http://localhost:3000/api
-
 ### Login e extrair token automaticamente
 # @name login
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-  "email": "gustavo3@example.com",
+  "email": "gustavo2@example.com",
   "password": "senha123"
 }
 ###
@@ -28,4 +27,38 @@ Content-Type: application/json
 
 ### Testar rota protegida
 GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### Criar estado
+POST {{baseUrl}}/state
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "São Paulo",
+  "uf": "SP"
+}
+
+### Listar estados
+# @name createState
+GET {{baseUrl}}/state
+Authorization: Bearer {{token}}
+
+@stateId = 6037e68c-d8ce-4ad3-a981-301538e5684a
+### Obter estado por ID
+GET {{baseUrl}}/state/{{stateId}}
+Authorization: Bearer {{token}}
+
+### Atualizar estado
+PUT {{baseUrl}}/state/{{stateId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Rio de Janeiro",
+  "uf": "RJ"
+}
+
+### Deletar estado
+DELETE {{baseUrl}}/state/{{stateId}}
 Authorization: Bearer {{token}}

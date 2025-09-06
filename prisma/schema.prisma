@@ -30,3 +30,11 @@ model users {
   updatedAt DateTime @updatedAt
 }
 
+model states {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  uf        String   @unique @db.Char(2)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
