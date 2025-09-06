@@ -6,7 +6,7 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-  "email": "gustavo3@example.com",
+  "email": "gustavo2@example.com",
   "password": "senha123"
 }
 ###
@@ -29,3 +29,13 @@ Content-Type: application/json
 ### Testar rota protegida
 GET {{baseUrl}}/auth/me
 Authorization: Bearer {{token}}
+
+### Criar estado
+POST {{baseUrl}}/state
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "São Paulo",
+  "uf": "SP"
+}
