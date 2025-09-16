@@ -7,7 +7,7 @@ import { LoginDto } from './dtos/login.dto';
 import { RegisterDto } from './dtos/register.dto';
 import { UserResponseDto } from './dtos/user.response.dto';
 import { JwtService } from '@nestjs/jwt';
-import { Role } from 'generated/prisma';
+import { Role } from '@prisma/client';
 
 
 @Injectable()

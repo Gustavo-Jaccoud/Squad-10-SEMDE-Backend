@@ -4,7 +4,7 @@ import { RegisterDto } from './dtos/register.dto';
 import { AuthService } from './auth.service';
 import { AuthGuard } from './auth.guard';
 import { RolesGuard } from './roles.guard';
-import { Role } from 'generated/prisma';
+import { Role } from '@prisma/client';
 import { Roles } from './decorators/roles.decorator';
 
 @Controller('auth')

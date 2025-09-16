@@ -1,6 +1,6 @@
 import { IsString, IsEmail, IsEnum } from 'class-validator';
 import { Transform } from 'class-transformer';
-import { Role } from 'generated/prisma';
+import { Role } from '@prisma/client';
 
 export class RegisterDto {
     @IsString()
