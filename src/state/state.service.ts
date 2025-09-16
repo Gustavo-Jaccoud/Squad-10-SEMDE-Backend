@@ -8,7 +8,7 @@ export class StateService {
     constructor(private prismaService: PrismaService) {}
     async create(data) {
 
-        const state = await this.prismaService.states.create({
+        const state = await this.prismaService.state.create({
             data:{
                 ...data,
                 id: randomUUID(),
@@ -20,11 +20,11 @@ export class StateService {
         return state;
     }
     async getAll() {
-        return await this.prismaService.states.findMany();
+        return await this.prismaService.state.findMany();
     }
     async getById(id: string) {
         try{
-            const state = await this.prismaService.states.findUnique({
+            const state = await this.prismaService.state.findUnique({
                 where: { id },
             });
             if (!state) {
@@ -45,7 +45,7 @@ export class StateService {
     async update(id: string, data) {
         try
         {
-            return await this.prismaService.states.update({
+            return await this.prismaService.state.update({
                 where: {id},
                 data: {
                     ...data,
@@ -65,7 +65,7 @@ export class StateService {
     }
     async delete(id: string) {
         try{
-            return await this.prismaService.states.delete({
+            return await this.prismaService.state.delete({
             where: {id}
             });
         } 

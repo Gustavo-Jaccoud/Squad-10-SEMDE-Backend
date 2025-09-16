@@ -15,7 +15,7 @@ export class AuthService {
     constructor(private prismaService: PrismaService, private jwtService: JwtService) {}
 
     async login(data:LoginDto) {
-        const userExists = await this.prismaService.users.findUnique({
+        const userExists = await this.prismaService.user.findUnique({
             where: {
                 email: data.email,
             },
@@ -41,7 +41,7 @@ export class AuthService {
         
     async register(data:RegisterDto) {
 
-        const userExists = await this.prismaService.users.findUnique({
+        const userExists = await this.prismaService.user.findUnique({
             where: {
                 email: data.email,
             },
@@ -51,7 +51,7 @@ export class AuthService {
         }
 
         const hashedPassword = await bcrypt.hash(data.password, 10);
-        const user = await this.prismaService.users.create({
+        const user = await this.prismaService.user.create({
             data: {
                 id: randomUUID(),
                 email: data.email,

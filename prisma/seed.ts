@@ -6,7 +6,7 @@ const prisma = new PrismaClient();
 async function main() {
   const adminEmail = 'admin@admin.com';
 
-  const existingAdmin = await prisma.users.findUnique({
+  const existingAdmin = await prisma.user.findUnique({
     where: { email: adminEmail },
   });
 
@@ -17,7 +17,7 @@ async function main() {
 
   const hashedPassword = await bcrypt.hash('admin123', 10);
 
-  await prisma.users.create({
+  await prisma.user.create({
     data: {
       name: 'Administrador',
       email: adminEmail,

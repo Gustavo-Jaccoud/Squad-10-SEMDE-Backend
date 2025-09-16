@@ -5,8 +5,8 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-  "email": "gustavo2@example.com",
-  "password": "senha123"
+  "email": "admin@admin.com",
+  "password": "admin123"
 }
 ###
 @token = {{ login.response.body.acessToken }}
