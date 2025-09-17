@@ -40,7 +40,7 @@ export class AuthService {
     
         
     async register(data:RegisterDto) {
-        
+
         const userExists = await this.prismaService.user.findFirst({
             where: {
                 OR: [
@@ -72,6 +72,7 @@ export class AuthService {
                     id: user.id,
                     name: user.name,
                     email: user.email,
+                    cpf: user.cpf,
                     createdAt: user.createdAt,
                     updatedAt: user.updatedAt,
                 } as UserResponseDto;

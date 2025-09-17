@@ -16,11 +16,13 @@ Content-Type: application/json
 
 ### Criar usuário
 POST {{baseUrl}}/auth/register
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
   "name": "gustavo caua",
-  "email": "gustavo3@example.com",
+  "email": "gustavo2@example.com",
+  "cpf":"111.111.111-13",
   "password": "senha123",
   "role": "ADVISOR"
 }
