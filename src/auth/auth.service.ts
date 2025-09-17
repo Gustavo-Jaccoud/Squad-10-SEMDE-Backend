@@ -40,12 +40,15 @@ export class AuthService {
     
         
     async register(data:RegisterDto) {
-
-        const userExists = await this.prismaService.user.findUnique({
+        
+        const userExists = await this.prismaService.user.findFirst({
             where: {
-                email: data.email,
+                OR: [
+                    { email: data.email },
+                    { cpf: data.cpf }
+                ]
             },
-        });  
+        }); 
         if (userExists) {
             throw new  ConflictException('User already exists');
         }
@@ -57,6 +60,7 @@ export class AuthService {
                 email: data.email,
                 password: hashedPassword,
                 name: data.name,
+                cpf: data.cpf,
                 role: data.role,
                 createdAt: new Date(),
                 updatedAt: new Date(),

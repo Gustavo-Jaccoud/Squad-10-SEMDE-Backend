@@ -22,6 +22,7 @@ async function main() {
       name: 'Administrador',
       email: adminEmail,
       password: hashedPassword,
+      cpf: '11111111111',
       role: Role.ADMIN,
     },
   });

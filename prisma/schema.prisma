@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -13,20 +7,65 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// Enums
 enum Role {
   ADMIN
   ADVISOR
   PARLIAMENTARY
 }
 
+enum ParliamentaryType {
+  VEREADOR
+  DEPUTADO_ESTADUAL
+  DEPUTADO_FEDERAL
+  SENADOR
+}
+
+enum Team {
+  EXTERNO
+  INTERNO
+}
+
+enum EducationLevel {
+  FUNDAMENTAL_INCOMPLETO
+  FUNDAMENTAL_COMPLETO
+  MEDIO_INCOMPLETO
+  MEDIO_COMPLETO
+  SUPERIOR_INCOMPLETO
+  SUPERIOR_COMPLETO
+  POS_GRADUACAO
+  MESTRADO
+  DOUTORADO
+}
+
+enum Status {
+  PENDENTE
+  EM_ANDAMENTO
+  CONCLUIDO
+  CANCELADO
+}
+
+enum Priority {
+  BAIXA
+  MEDIA
+  ALTA
+  URGENTE
+}
+//
 model User {
   id        String   @id @default(uuid()) @db.Uuid
   name      String
   email     String   @unique
+  cpf       String   @unique @db.Char(11)
   password  String
   role      Role     @default(ADVISOR)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  parliamentaries Parliamentary[]
+  advisors       Advisor[]
+
+  @@map("user")
 }
 
 model State {
@@ -35,5 +74,170 @@ model State {
   uf        String   @unique @db.Char(2)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  cities    City[]
+
+  @@map("state")
 }
 
+model City {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  stateId   String   @db.Uuid
+  state     State    @relation(fields: [stateId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  parliamentaries Parliamentary[]
+  addresses       Address[]
+
+  @@index([stateId], name: "city_stateId_index")
+  @@map("city")
+}
+
+model Parliamentary {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id])
+  cityId    String   @db.Uuid
+  city      City     @relation(fields: [cityId], references: [id])
+  type      ParliamentaryType
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  financials Financial[]
+  advisors  Advisor[]
+  actions    Action[]
+
+  @@map("parliamentary")
+}
+
+model Advisor {
+  id              String        @id @default(uuid()) @db.Uuid
+  userId          String        @db.Uuid
+  user            User          @relation(fields: [userId], references: [id])
+  parliamentaryId String        @db.Uuid
+  parliamentary   Parliamentary @relation(fields: [parliamentaryId], references: [id])
+  team            Team
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  contacts Contact[]
+  tasks    Task[]
+
+  @@map("advisor")
+}
+
+model Address {
+  id        String   @id @default(uuid()) @db.Uuid
+  street    String
+  district  String
+  number    String
+  cityId    String   @db.Uuid
+  city      City     @relation(fields: [cityId], references: [id])
+  latitude  Float?
+  longitude Float?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  contacts Contact[]
+  tasks    Task[]
+  actions  Action[]
+
+  @@map("address")
+}
+
+model Contact {
+  id           String   @id @default(uuid()) @db.Uuid
+  advisorId   String   @db.Uuid
+  advisor     Advisor @relation(fields: [advisorId], references: [id])
+  name         String
+  email        String
+  phone        String
+  dateOfBirth  DateTime
+  education    EducationLevel
+  subject      String
+  note         String
+  addressId    String   @db.Uuid
+  address      Address  @relation(fields: [addressId], references: [id])
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  tasks Task[]
+
+  @@map("contact")
+}
+
+model Category {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tasks Task[] @relation("TaskCategories")
+
+  @@map("category")
+}
+
+model Task {
+  id          String     @id @default(uuid()) @db.Uuid
+  advisorId  String     @db.Uuid
+  advisor    Advisor   @relation(fields: [advisorId], references: [id])
+  title       String
+  description String
+  date        DateTime
+  contactId   String?    @db.Uuid
+  status      Status     @default(PENDENTE)
+  priority    Priority
+  addressId   String     @db.Uuid
+  address     Address    @relation(fields: [addressId], references: [id])
+  contact     Contact?   @relation(fields: [contactId], references: [id])
+  completed   Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  categories Category[] @relation("TaskCategories")
+
+  @@map("task")
+}
+
+model Action {
+  id              String        @id @default(uuid()) @db.Uuid
+  parliamentaryId String        @db.Uuid
+  parliamentary   Parliamentary @relation(fields: [parliamentaryId], references: [id])
+  title           String
+  description     String
+  date            DateTime
+  status          Status   @default(PENDENTE)
+  priority        Priority
+  addressId       String   @db.Uuid
+  address         Address  @relation(fields: [addressId], references: [id])
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("action")
+}
+
+model FinancialCategory {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  financials Financial[]
+
+  @@map("financial_category")
+}
+
+model Financial {
+  id                    String             @id @default(uuid()) @db.Uuid
+  parliamentaryId       String             @db.Uuid
+  parliamentary         Parliamentary      @relation(fields: [parliamentaryId], references: [id])
+  financialCategoryId   String             @db.Uuid
+  financialCategory     FinancialCategory  @relation(fields: [financialCategoryId], references: [id])
+  description           String
+  value                 Float
+  date                  DateTime
+  createdAt             DateTime @default(now()) 
+
+  @@map("financial")
+}
