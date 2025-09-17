@@ -20,6 +20,7 @@ export class StateController {
             201
         );
     }
+    
     @Roles(Role.ADMIN, Role.ADVISOR, Role.PARLIAMENTARY)
     @Get()
     async getAll() {
@@ -28,6 +29,7 @@ export class StateController {
             await this.stateService.getAll()
         );
     }
+
     @Roles(Role.ADMIN, Role.ADVISOR, Role.PARLIAMENTARY)
     @Get(":id")
     async getById(@Param('id') id: string) {
@@ -36,6 +38,7 @@ export class StateController {
              await this.stateService.getById(id)
         );
     }
+
     @Roles(Role.ADMIN)
     @Put(":id")
     async update(@Param('id') id: string, @Body() body: StateUpdateDto) {
@@ -48,9 +51,11 @@ export class StateController {
             await this.stateService.update(id, body)
         );
     }
+    
     @Roles(Role.ADMIN)
     @Delete(":id")
     async delete(@Param('id') id: string) {
+        await this.stateService.delete(id);
         return new ApiResponse(
             "State deleted",
            [],
