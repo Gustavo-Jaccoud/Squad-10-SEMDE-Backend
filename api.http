@@ -32,21 +32,23 @@ GET {{baseUrl}}/auth/me
 Authorization: Bearer {{token}}
 
 ### Criar estado
+# @name createState
 POST {{baseUrl}}/state
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "name": "São Paulo",
-  "uf": "SP"
+  "name": "Minas Gerais",
+  "uf": "MG"
 }
 
+###
+@stateId = {{ createState.response.body.data.id }}
 ### Listar estados
-# @name createState
 GET {{baseUrl}}/state
 Authorization: Bearer {{token}}
 
-@stateId = 6037e68c-d8ce-4ad3-a981-301538e5684a
+
 ### Obter estado por ID
 GET {{baseUrl}}/state/{{stateId}}
 Authorization: Bearer {{token}}
@@ -63,4 +65,41 @@ Content-Type: application/json
 
 ### Deletar estado
 DELETE {{baseUrl}}/state/{{stateId}}
+Authorization: Bearer {{token}}
+
+
+### Criar cidade
+# @name createCity
+POST {{baseUrl}}/city
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Aracaju",
+  "stateId": "{{stateId}}"
+}
+
+###
+@cityId =1586af2a-78cd-4c7e-97ad-5d528b6cd2d8
+# {{ createCity.response.body.data.id }}
+### Listar cidades
+GET {{baseUrl}}/city
+Authorization: Bearer {{token}}
+
+
+### Obter cidade por ID
+GET {{baseUrl}}/city/{{cityId}}
+Authorization: Bearer {{token}}
+
+### Atualizar cidade
+PUT {{baseUrl}}/city/{{cityId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Rio de Janeiro"
+}
+
+### Deletar cidade
+DELETE {{baseUrl}}/city/{{cityId}}
 Authorization: Bearer {{token}}

@@ -5,9 +5,10 @@ import { APP_GUARD } from '@nestjs/core';
 import { RolesGuard } from './auth/roles.guard';
 import { AuthGuard } from './auth/auth.guard';
 import { StateModule } from './state/state.module';
+import { CityModule } from './city/city.module';
 
 @Module({
-  imports: [AuthModule, StateModule],
+  imports: [AuthModule, StateModule, CityModule],
   controllers: [],
   providers: [PrismaService,
     {
