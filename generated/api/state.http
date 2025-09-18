@@ -1,0 +1,49 @@
+@baseUrl = http://localhost:3000/api
+### Login e extrair token automaticamente
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@admin.com",
+  "password": "admin123"
+}
+###
+@token = {{ login.response.body.acessToken }}
+
+### Criar estado
+# @name createState
+POST {{baseUrl}}/state
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Minas Gerais",
+  "uf": "MG"
+}
+
+###
+@stateId = {{ createState.response.body.data.id }}
+### Listar estados
+GET {{baseUrl}}/state
+Authorization: Bearer {{token}}
+
+
+### Obter estado por ID
+GET {{baseUrl}}/state/{{stateId}}
+Authorization: Bearer {{token}}
+
+### Atualizar estado
+PUT {{baseUrl}}/state/{{stateId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Rio de Janeiro",
+  "uf": "RJ"
+}
+
+### Deletar estado
+DELETE {{baseUrl}}/state/{{stateId}}
+Authorization: Bearer {{token}}
+

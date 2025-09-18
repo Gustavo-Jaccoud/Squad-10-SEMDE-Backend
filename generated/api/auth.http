@@ -1,0 +1,31 @@
+@baseUrl = http://localhost:3000/api
+### Login e extrair token automaticamente
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@admin.com",
+  "password": "admin123"
+}
+###
+@token = {{ login.response.body.acessToken }}
+
+### Criar usuário
+POST {{baseUrl}}/auth/register
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "gustavo caua",
+  "email": "gustavo2@example.com",
+  "cpf":"111.111.111-13",
+  "password": "senha123",
+  "role": "ADVISOR"
+}
+
+### Testar rota protegida
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+

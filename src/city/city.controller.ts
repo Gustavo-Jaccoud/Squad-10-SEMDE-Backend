@@ -19,7 +19,7 @@ export class CityController {
             201
         );
     }
-
+    
     @Roles(Role.ADMIN, Role.ADVISOR, Role.PARLIAMENTARY)
     @Get()
     async getAll() {
