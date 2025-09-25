@@ -20,6 +20,11 @@ async function bootstrap() {
 },
     }),
   );
+
+  app.enableCors({
+    origin: 'http://localhost:5173', 
+    credentials: true,               
+  });
     const config = new DocumentBuilder()
     .setTitle('Mandatuum API')
     .setDescription('API para gerenciamento de parlamentares')
