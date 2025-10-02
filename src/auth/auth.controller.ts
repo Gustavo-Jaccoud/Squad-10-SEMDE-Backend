@@ -1,11 +1,10 @@
-import { Body, Controller, Get, Post, Request, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, Request} from '@nestjs/common';
 import { LoginDto } from './dtos/login.dto';
 import { RegisterDto } from './dtos/register.dto';
 import { AuthService } from './auth.service';
-import { AuthGuard } from './auth.guard';
-import { RolesGuard } from './roles.guard';
 import { Role } from '@prisma/client';
 import { Roles } from './decorators/roles.decorator';
+import { ApiResponse } from 'src/common/dtos/response.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -19,7 +18,11 @@ export class AuthController {
     @Roles(Role.ADMIN)
     @Post('register')
     async register(@Body() body:RegisterDto) {
-        return await this.authService.register(body);
+        return new ApiResponse(
+            'User registered successfully', 
+            await this.authService.register(body),
+            201
+        );
     }
 
     @Roles(Role.ADMIN, Role.ADVISOR)

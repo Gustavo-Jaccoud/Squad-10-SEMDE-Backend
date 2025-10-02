@@ -10,7 +10,7 @@ Content-Type: application/json
 }
 ###
 @token = {{ login.response.body.acessToken }}
-@stateId =
+@stateId = da68a4f7-50db-481c-baf1-8247237c24be
 
 ### Criar cidade
 # @name createCity
@@ -19,7 +19,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "name": "Aracaju",
+  "name": "Teste",
   "stateId": "{{stateId}}"
 }
 

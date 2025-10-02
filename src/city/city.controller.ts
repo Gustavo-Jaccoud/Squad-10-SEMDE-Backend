@@ -19,7 +19,7 @@ export class CityController {
             201
         );
     }
-    
+
     @Roles(Role.ADMIN, Role.ADVISOR, Role.PARLIAMENTARY)
     @Get()
     async getAll() {
@@ -38,29 +38,29 @@ export class CityController {
         );
     }
 
-        @Roles(Role.ADMIN)
-        @Put(":id")
-        async update(@Param('id') id: string, @Body() body: CityUpdateDto) {
-    
-            if(body.name === undefined && body.stateId === undefined) {
-                throw new BadRequestException("No data provided for update");
-            }
-            return new ApiResponse(
-                "City updated",
-                await this.cityService.update(id, body)
-            );
+    @Roles(Role.ADMIN)
+    @Put(":id")
+    async update(@Param('id') id: string, @Body() body: CityUpdateDto) {
+
+        if (body.name === undefined && body.stateId === undefined) {
+            throw new BadRequestException("No data provided for update");
         }
-        
-        @Roles(Role.ADMIN)
-        @Delete(":id")
-        async delete(@Param('id') id: string) {
-            await this.cityService.delete(id);
-            return new ApiResponse(
-                "City deleted",
-               [],
-               204
-            );
-        }
+        return new ApiResponse(
+            "City updated",
+            await this.cityService.update(id, body)
+        );
+    }
+
+    @Roles(Role.ADMIN)
+    @Delete(":id")
+    async delete(@Param('id') id: string) {
+        await this.cityService.delete(id);
+        return new ApiResponse(
+            "City deleted",
+            [],
+            204
+        );
+    }
 
 
 }

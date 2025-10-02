@@ -1,0 +1,54 @@
+@baseUrl = http://localhost:3000/api
+### Login e extrair token automaticamente
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@admin.com",
+  "password": "admin123"
+}
+###
+@token = {{ login.response.body.acessToken }}
+
+### Criar usuário
+# @name createUserParliamentary
+POST {{baseUrl}}/auth/register
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name":"Carlos Silva",
+  "email":"carlos@example.com",
+  "cpf":"111.111.111-15",
+  "password":"senha123",
+  "role":"PARLIAMENTARY"
+}
+
+###
+@userId = {{ createUserParliamentary.response.body.data.id }}
+
+### Criar parlamentar
+POST {{baseUrl}}/parliamentary
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "cityId": "224bd3f1-2a3a-43bd-9a64-864e30438fab",
+  "type": "senador"
+}
+###
+
+@parliamentaryId =26025bf1-2833-428f-947e-f5d1a26d3a9a
+# {{ createUserParliamentary.response.body.data.id }}
+### Listar parlamentares
+GET {{baseUrl}}/parliamentary
+Authorization: Bearer {{token}}
+
+### Obter parlamentar por ID
+GET {{baseUrl}}/parliamentary/{{parliamentaryId}}
+Authorization: Bearer {{token}}
+### Deletar parlamentar
+DELETE {{baseUrl}}/parliamentary/{{parliamentaryId}}
+Authorization: Bearer {{token}}
