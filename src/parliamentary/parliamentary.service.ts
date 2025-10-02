@@ -11,21 +11,34 @@ export class ParliamentaryService {
 
         const user = await this.findUser(data.userId);
 
-        if(!(user.role == "PARLIAMENTARY")){
+        if (!(user.role === "PARLIAMENTARY")) {
             throw new BadRequestException('User is not a parliamentary');
         }
-        
+
         await this.findCity(data.cityId);
 
-        const parliamentary = await this.prismaService.parliamentary.create({
-            data: {
-                ...data,
-                id: randomUUID(),
-                createdAt: new Date(),
-                updatedAt: new Date(),
+
+        try {
+            const parliamentary = await this.prismaService.parliamentary.create({
+                data: {
+                    ...data,
+                    id: randomUUID(),
+                    createdAt: new Date(),
+                    updatedAt: new Date(),
+                }
+
+            });
+            return parliamentary;
+        } catch (error) {
+            if (
+                error instanceof PrismaClientKnownRequestError &&
+                error.code === 'P2002'
+            ) {
+                throw new BadRequestException('Parliamentary with this userId already exists');
             }
-        });
-        return parliamentary;
+        }
+
+
     }
 
 
@@ -50,7 +63,7 @@ export class ParliamentaryService {
             user = await this.prismaService.user.findUnique({
                 where: { id: userId },
             });
-            
+
         } catch (error) {
             if (
                 error instanceof PrismaClientKnownRequestError &&
@@ -58,7 +71,7 @@ export class ParliamentaryService {
             ) {
                 throw new BadRequestException('Invalid userId format');
             }
-            throw error;    
+            throw error;
         }
         if (!user) {
             throw new NotFoundException('User not found');
@@ -72,7 +85,7 @@ export class ParliamentaryService {
             city = await this.prismaService.city.findUnique({
                 where: { id: cityId },
             });
-            
+
         } catch (error) {
             if (
                 error instanceof PrismaClientKnownRequestError &&
@@ -80,7 +93,7 @@ export class ParliamentaryService {
             ) {
                 throw new BadRequestException('Invalid cityId format');
             }
-            throw error;    
+            throw error;
         }
         if (!city) {
             throw new NotFoundException('city not found');
@@ -94,7 +107,7 @@ export class ParliamentaryService {
             parliamentary = await this.prismaService.parliamentary.findUnique({
                 where: { id: parliamentaryId },
             });
-            
+
         } catch (error) {
             if (
                 error instanceof PrismaClientKnownRequestError &&
@@ -102,7 +115,7 @@ export class ParliamentaryService {
             ) {
                 throw new BadRequestException('Invalid parliamentaryId format');
             }
-            throw error;    
+            throw error;
         }
         if (!parliamentary) {
             throw new NotFoundException('parliamentary not found');
