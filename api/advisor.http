@@ -1,0 +1,40 @@
+@baseUrl = http://localhost:3000/api
+### Login e extrair token automaticamente
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@admin.com",
+  "password": "admin123"
+}
+###
+@token = {{ login.response.body.acessToken }}
+
+### Criar usuário
+# @name createUserAdvisor
+POST {{baseUrl}}/auth/register
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name":"Puala Silva",
+  "email":"paula@example.com",
+  "cpf":"111.111.111-16",
+  "password":"senha123",
+  "role":"advisor"
+}
+
+@userId ={{ createUserAdvisor.response.body.data.id }}
+### Criar assessor
+# @name createUserAdvisor
+POST {{baseUrl}}/parliamentary
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "parliamentaryId": "224bd3f1-2a3a-43bd-9a64-864e30438fab",
+  "team": "interno"
+}
+###

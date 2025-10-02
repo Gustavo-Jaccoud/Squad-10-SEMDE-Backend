@@ -7,9 +7,10 @@ import { AuthGuard } from './auth/auth.guard';
 import { StateModule } from './state/state.module';
 import { CityModule } from './city/city.module';
 import { ParliamentaryModule } from './parliamentary/parliamentary.module';
+import { AdvisorModule } from './advisor/advisor.module';
 
 @Module({
-  imports: [AuthModule, StateModule, CityModule, ParliamentaryModule],
+  imports: [AuthModule, StateModule, CityModule, ParliamentaryModule, AdvisorModule],
   controllers: [],
   providers: [PrismaService,
     {
