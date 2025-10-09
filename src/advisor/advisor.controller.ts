@@ -36,7 +36,7 @@ export class AdvisorController {
         await this.advisorService.delete(id);
         return new ApiResponse(
             "Advisor deleted",
-            [],
+            []
         );
     }
 }

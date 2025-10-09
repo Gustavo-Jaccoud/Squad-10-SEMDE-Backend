@@ -1,0 +1,43 @@
+
+@baseUrl = http://localhost:3000/api
+### Login e extrair token automaticamente
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@admin.com",
+  "password": "admin123"
+}
+
+@token = {{ login.response.body.acessToken }}
+@cityId = da68a4f7-50db-481c-baf1-8247237c24be
+
+### Criar endereço
+# @name createAddress
+POST {{baseUrl}}/address
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "street": "Avenida Paulista",
+  "district": "Bela Vista",
+  "cityId": "947af659-e48f-454d-9c1c-14bbf0a80a6c",
+  "number": "1234",
+  "latitude": "-23.561684",
+  "longitude": "-46.655981"
+}
+
+### Listar cidades
+GET {{baseUrl}}/address
+Authorization: Bearer {{token}}
+
+
+@addressId=1a5d789c-c351-4028-abd1-c0432b16159a
+### Obter endereço por ID
+GET {{baseUrl}}/address/{{addressId}}
+Authorization: Bearer {{token}}
+
+### Deletar endereço
+DELETE {{baseUrl}}/address/{{addressId}}
+Authorization: Bearer {{token}}
