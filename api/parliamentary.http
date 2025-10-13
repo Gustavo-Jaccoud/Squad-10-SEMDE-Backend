@@ -35,7 +35,7 @@ Content-Type: application/json
 
 {
   "userId": "{{userId}}",
-  "cityId": "224bd3f1-2a3a-43bd-9a64-864e30438fab",
+  "cityId": "5807ea26-464d-4d04-8c27-4f8237592133",
   "type": "senador"
 }
 ###

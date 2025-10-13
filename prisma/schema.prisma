@@ -155,8 +155,6 @@ model Contact {
   phone        String
   dateOfBirth  DateTime
   education    EducationLevel
-  subject      String
-  note         String
   addressId    String   @db.Uuid
   address      Address  @relation(fields: [addressId], references: [id])
   createdAt    DateTime @default(now())

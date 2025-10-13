@@ -1,0 +1,53 @@
+@baseUrl = http://localhost:3000/api
+### Login e extrair token automaticamente
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "gustavo2@example.com",
+  "password": "senha123"
+}
+###
+@token = {{ login.response.body.acessToken }}
+
+
+### Buscar enderecos
+GET {{baseUrl}}/address
+Authorization: Bearer {{token}}
+
+### Criar contato
+# @name createContact
+POST {{baseUrl}}/contact
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Gustavo Ferreira",
+  "email": "gustavo.ferreira@example.com",
+  "phone": "+55 79 99876-5432",
+  "dateOfBirth": "2002-04-15",
+  "education": "SUPERIOR_INCOMPLETO",
+  "addressId": "5558eecc-9b4c-4925-8511-a71fced87411"
+}
+
+### Buscar contatos
+GET {{baseUrl}}/contact
+Authorization: Bearer {{token}}
+
+### Buscar contato por ID
+GET {{baseUrl}}/contact/c0333753-64cb-4cab-b71b-85597f5fae67
+Authorization: Bearer {{token}}
+
+### Atualizar contato
+PUT {{baseUrl}}/contact/4659c4a9-7663-450c-b35f-4881d44b6bd3
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Gustavo Ferreira Silva"
+}
+
+### Deletar contato
+DELETE {{baseUrl}}/contact/4659c4a9-7663-450c-b35f-4881d44b6bd3
+Authorization: Bearer {{token}}

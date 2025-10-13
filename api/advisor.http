@@ -28,13 +28,15 @@ Content-Type: application/json
 @userId ={{ createUserAdvisor.response.body.data.id }}
 ### Criar assessor
 # @name createUserAdvisor
-POST {{baseUrl}}/parliamentary
+POST {{baseUrl}}/advisor
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "userId": "{{userId}}",
-  "parliamentaryId": "224bd3f1-2a3a-43bd-9a64-864e30438fab",
+  "userId": "ad48087a-5681-456a-bda8-3accbc837585",
+  "parliamentaryId": "3fe7d82f-5509-43a3-a971-8f0935db0182",
   "team": "interno"
 }
-###
+### buscar assessores
+GET {{baseUrl}}/advisor
+Authorization: Bearer {{token}}

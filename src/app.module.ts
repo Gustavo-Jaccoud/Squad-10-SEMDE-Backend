@@ -9,9 +9,10 @@ import { CityModule } from './city/city.module';
 import { ParliamentaryModule } from './parliamentary/parliamentary.module';
 import { AdvisorModule } from './advisor/advisor.module';
 import { AddressModule } from './address/address.module';
+import { ContactModule } from './contact/contact.module';
 
 @Module({
-  imports: [AuthModule, StateModule, CityModule, ParliamentaryModule, AdvisorModule, AddressModule],
+  imports: [AuthModule, StateModule, CityModule, ParliamentaryModule, AdvisorModule, AddressModule, ContactModule],
   controllers: [],
   providers: [PrismaService,
     {
