@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:3000/api
+### Login e extrair token automaticamente
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "gustavo@example.com",
+  "password": "senha123"
+}
+###
+@token = {{ login.response.body.acessToken }}
+
+### Criar uma nova categoria
+POST {{baseUrl}}/category
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "NOVA CATEGORIA"
+}
+
+### Listar todas as categorias
+GET {{baseUrl}}/category
+Authorization: Bearer {{token}}
+
+### Listar categoria por ID
+@categoryId = 10101010-1010-1010-1010-101010101010
+GET {{baseUrl}}/category/{{categoryId}}
+Authorization: Bearer {{token}}
+
+### Atualizar uma categoria
+PUT {{baseUrl}}/category/{{categoryId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Categoria Atualizada"
+}
+
+### Deletar uma categoria
+DELETE {{baseUrl}}/category/2b9d3805-5992-4fb8-b843-5bc6e65611c6
+Authorization: Bearer {{token}}

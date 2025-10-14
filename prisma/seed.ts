@@ -157,11 +157,26 @@ async function main() {
     });
     console.log('Contact criada.');
   }
-}
+  // ===========================
+  // CATEGORY
+  // ===========================
+  const categoryExists = await prisma.category.findFirst({
+    where: { name: 'Geral' },
+  });
 
+  if (!categoryExists) {
+    await prisma.category.create({
+      data: {
+        id: '10101010-1010-1010-1010-101010101010',
+        name: 'Geral',
+      },
+    });
+    console.log('Default category created.');
+  }
+}
 main()
   .catch((e) => {
-    console.error('Erro no seed:', e);
+    console.error(e);
     process.exit(1);
   })
   .finally(async () => {
