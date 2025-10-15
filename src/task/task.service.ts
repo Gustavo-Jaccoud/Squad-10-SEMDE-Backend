@@ -5,7 +5,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateTaskDto } from './dtos/create.task.dto';
-import { UpdateTaskDto } from './dtos/update-task.dto';
+import { UpdateTaskDto } from './dtos/update.task.dto';
 import { Prisma } from '@prisma/client';
 import { randomUUID, UUID } from 'crypto';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/binary';

@@ -1,7 +1,7 @@
 import {Controller, Get, Post, Body, Put, Param, Delete, Req} from '@nestjs/common';
 import { TaskService } from './task.service';
 import { CreateTaskDto } from './dtos/create.task.dto';
-import { UpdateTaskDto } from './dtos/update-task.dto';
+import { UpdateTaskDto } from './dtos/update.task.dto';
 import { ApiResponse } from 'src/common/dtos/response.dto';
 import { Roles } from 'src/auth/decorators/roles.decorator';
 
