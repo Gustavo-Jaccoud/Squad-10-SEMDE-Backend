@@ -1,0 +1,66 @@
+@baseUrl = http://localhost:3000/api
+
+### Login e extrair token automaticamente
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "gustavo2@example.com",
+  "password": "senha123"
+}
+
+###
+@token = {{ login.response.body.acessToken }}
+
+### Buscar contatos
+GET {{baseUrl}}/contact
+Authorization: Bearer {{token}}
+
+
+###
+@contactId =af762a69-d741-461c-b32e-caf5e2f981f3
+
+### Listar todas as categorias
+GET {{baseUrl}}/category
+Authorization: Bearer {{token}}
+
+###
+@categoryId =2f13bf85-2da9-4729-be17-6f58526a9977
+
+### Create a new task
+POST {{baseUrl}}/task
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Nova Tarefa",
+  "description": "Descrição da nova tarefa",
+  "date": "2025-12-31T23:59:59.000Z",
+  "priority": "ALTA",
+  "contactId": "{{contactId}}",
+  "categoryIds": ["{{categoryId}}"]
+}
+
+### Get all tasks
+GET {{baseUrl}}/task
+Authorization: Bearer {{token}}
+###
+@taskId =1675e780-f1e4-49ab-8e30-1a955474e13d
+### Get task by ID
+GET {{baseUrl}}/task/{{taskId}}
+Authorization: Bearer {{token}}
+
+### Update a task
+PUT {{baseUrl}}/task/{{taskId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Tarefa Atualizada",
+  "status": "EM_ANDAMENTO"
+}
+
+### Delete a task
+DELETE {{baseUrl}}/task/{{taskId}}
+Authorization: Bearer {{token}}

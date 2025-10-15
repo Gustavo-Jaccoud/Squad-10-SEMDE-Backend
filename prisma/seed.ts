@@ -9,7 +9,7 @@ async function main() {
   // ===========================
   const usersData = [
     {
-      id: '11111111-1111-1111-1111-111111111111',
+      id: '4662b646-4735-4fd4-9f3c-f1d27d37fcff',
       name: 'Gustavo Cauã',
       email: 'gustavo@example.com',
       cpf: '11111111112',
@@ -17,7 +17,7 @@ async function main() {
       role: Role.ADMIN,
     },
     {
-      id: '22222222-2222-2222-2222-222222222222',
+      id: 'e902e3c1-f4ba-4f29-a079-c1b3eff448e5',
       name: 'Gustavo Cauã',
       email: 'gustavo2@example.com',
       cpf: '11111111113',
@@ -25,7 +25,7 @@ async function main() {
       role: Role.ADVISOR,
     },
     {
-      id: '33333333-3333-3333-3333-333333333333',
+      id: 'd162ec56-ef2c-4b3d-a761-93992aad1b23',
       name: 'Gustavo Cauã',
       email: 'gustavo3@example.com',
       cpf: '11111111114',
@@ -50,7 +50,7 @@ async function main() {
   // ===========================
   // STATE
   // ===========================
-  const stateId = '44444444-4444-4444-4444-444444444444';
+  const stateId = '26aae4a9-4bc2-46ac-baf5-57680501b814';
   const stateExists = await prisma.state.findUnique({ where: { id: stateId } });
   if (!stateExists) {
     await prisma.state.create({
@@ -66,7 +66,7 @@ async function main() {
   // ===========================
   // CITY
   // ===========================
-  const cityId = '55555555-5555-5555-5555-555555555555';
+  const cityId = 'f341f4a4-7f6e-4196-a06b-672bca3e3daa';
   const cityExists = await prisma.city.findUnique({ where: { id: cityId } });
   if (!cityExists) {
     await prisma.city.create({
@@ -82,15 +82,15 @@ async function main() {
   // ===========================
   // PARLIAMENTARY
   // ===========================
-  const parliamentaryId = '66666666-6666-6666-6666-666666666666';
+  const parliamentaryId = 'edc1333f-50b9-4187-af79-d5ea6dc5e213';
   const parliamentaryExists = await prisma.parliamentary.findUnique({
-    where: { userId: '33333333-3333-3333-3333-333333333333' },
+    where: { userId: 'd162ec56-ef2c-4b3d-a761-93992aad1b23' },
   });
   if (!parliamentaryExists) {
     await prisma.parliamentary.create({
       data: {
         id: parliamentaryId,
-        userId: '33333333-3333-3333-3333-333333333333',
+        userId: 'd162ec56-ef2c-4b3d-a761-93992aad1b23',
         cityId,
         type: 'SENADOR',
       },
@@ -101,15 +101,15 @@ async function main() {
   // ===========================
   // ADVISOR
   // ===========================
-  const advisorId = '77777777-7777-7777-7777-777777777777';
+  const advisorId = '6824171a-fef1-45f4-8593-ae47fb5a3bd0';
   const advisorExists = await prisma.advisor.findUnique({
-    where: { userId: '22222222-2222-2222-2222-222222222222' },
+    where: { userId: 'e902e3c1-f4ba-4f29-a079-c1b3eff448e5' },
   });
   if (!advisorExists) {
     await prisma.advisor.create({
       data: {
         id: advisorId,
-        userId: '22222222-2222-2222-2222-222222222222',
+        userId: 'e902e3c1-f4ba-4f29-a079-c1b3eff448e5',
         parliamentaryId,
         team: 'INTERNO',
       },
@@ -120,7 +120,7 @@ async function main() {
   // ===========================
   // ADDRESS
   // ===========================
-  const addressId = '88888888-8888-8888-8888-888888888888';
+  const addressId = '922ca373-92f4-4080-b86a-59af9a9a2689';
   const addressExists = await prisma.address.findUnique({ where: { id: addressId } });
   if (!addressExists) {
     await prisma.address.create({
@@ -140,8 +140,8 @@ async function main() {
   // ===========================
   // CONTACT
   // ===========================
-  const contactId = '99999999-9999-9999-9999-999999999999';
-  const contactExists = await prisma.contact.findMany({ where: { email: 'gustavo.ferreira@example.com' } });
+  const contactId = 'af762a69-d741-461c-b32e-caf5e2f981f3';
+  const contactExists = await prisma.contact.findFirst({ where: { email: 'gustavo.ferreira@example.com' } });
   if (!contactExists) {
     await prisma.contact.create({
       data: {
@@ -167,7 +167,7 @@ async function main() {
   if (!categoryExists) {
     await prisma.category.create({
       data: {
-        id: '10101010-1010-1010-1010-101010101010',
+        id: '2f13bf85-2da9-4729-be17-6f58526a9977',
         name: 'Geral',
       },
     });

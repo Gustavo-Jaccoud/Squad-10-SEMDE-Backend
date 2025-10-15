@@ -12,8 +12,6 @@ export class ContactController {
     @Roles('ADVISOR')
     @Post()
     async create(@Body() body: ContactDto, @Req() req) {
-
-        console.log(req);
         const userId = req.user.id;
         return new ApiResponse(
             'Contact created successfully',

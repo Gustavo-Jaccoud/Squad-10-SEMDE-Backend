@@ -140,7 +140,6 @@ model Address {
   updatedAt DateTime @updatedAt
 
   contacts Contact[]
-  tasks    Task[]
   actions  Action[]
 
   @@map("address")
@@ -186,8 +185,6 @@ model Task {
   contactId   String?    @db.Uuid
   status      Status     @default(PENDENTE)
   priority    Priority
-  addressId   String     @db.Uuid
-  address     Address    @relation(fields: [addressId], references: [id])
   contact     Contact?   @relation(fields: [contactId], references: [id])
   completed   Boolean    @default(false)
   createdAt   DateTime   @default(now())
