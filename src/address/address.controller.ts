@@ -1,7 +1,8 @@
-import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
 import { AddressService } from './address.service';
 import { ApiResponse } from '../common/dtos/response.dto';
 import { AddressDto } from './dtos/address.dto';
+import { AddressUpdateDto } from './dtos/address.update.dto';
 
 @Controller('address')
 export class AddressController {
@@ -37,6 +38,15 @@ export class AddressController {
         return new ApiResponse(
             "Address deleted successfully",
             []
+        );
+    }
+
+    @Put(':id')
+    async updateAddress(@Param('id') id: string, @Body() body: AddressUpdateDto) {
+        const updated = await this.addressService.update(id, body);
+        return new ApiResponse(
+            "Address updated successfully",
+            updated
         );
     }
 }

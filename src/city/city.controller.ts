@@ -30,6 +30,15 @@ export class CityController {
     }
 
     @Roles(Role.ADMIN, Role.ADVISOR, Role.PARLIAMENTARY)
+    @Get("name/:name")
+    async getByName(@Param('name') name: string) {
+        return new ApiResponse(
+            "City retrieved by Name",
+            await this.cityService.getByName(name)
+        );
+    }
+
+    @Roles(Role.ADMIN, Role.ADVISOR, Role.PARLIAMENTARY)
     @Get(":id")
     async getById(@Param('id') id: string) {
         return new ApiResponse(

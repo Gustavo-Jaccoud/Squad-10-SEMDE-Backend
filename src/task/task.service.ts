@@ -34,7 +34,11 @@ export class TaskService {
   }
 
   async getAll() {
-    return this.prismaService.task.findMany();
+    return this.prismaService.task.findMany({
+      include: {
+        categories: true,
+      }
+    });
   }
 
   async getById(id: string) {
@@ -84,7 +88,29 @@ export class TaskService {
     return this.prismaService.task.delete({ where: { id } });
   }
 
-  
+  async getAllCoordinates() {
+    return this.prismaService.task.findMany({
+      select: {
+        id: true,
+        title: true,
+        date: true,
+        status: true,
+        contact: {
+          select: {
+            address: {
+              select: {
+                latitude: true,
+                longitude: true,
+              },
+            },
+          },
+        },
+      },
+    });
+  }
+
+
+
   private async findTask(taskId: string) {
     var task;
     try {

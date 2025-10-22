@@ -43,6 +43,37 @@ export class CityService {
             throw error;
         }
     }
+    async getByName(name: string) {
+        try {
+            const city = await this.prismaService.city.findMany({
+                where: { name },
+            });
+
+            if (!city) {
+                throw new NotFoundException('City not found');
+            }
+
+            return city;
+        } catch (error) {
+            if (
+                error instanceof PrismaClientKnownRequestError &&
+                error.code === 'P2001'
+            ) {
+                // P2001: The record searched for in the where condition does not exist
+                throw new NotFoundException('City not found');
+            }
+
+            if (
+                error instanceof PrismaClientKnownRequestError &&
+                error.code === 'P2023'
+            ) {
+                // P2023: Inconsistent column data or invalid value for a field
+                throw new BadRequestException('Invalid field format');
+            }
+
+            throw error;
+        }
+    }
     async update(id: string, data) {
         try {
             return await this.prismaService.city.update({

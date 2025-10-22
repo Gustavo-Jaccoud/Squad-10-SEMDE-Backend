@@ -19,7 +19,7 @@ Authorization: Bearer {{token}}
 
 
 ###
-@contactId =af762a69-d741-461c-b32e-caf5e2f981f3
+@contactId =296f3072-6e50-46f6-b2d8-b0a9b34702fb
 
 ### Listar todas as categorias
 GET {{baseUrl}}/category
@@ -34,9 +34,10 @@ Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-  "title": "Nova Tarefa",
-  "description": "Descrição da nova tarefa",
+  "title": "TESTANDO TAREFA NOVA COM DESCRIÇÃO GRANDE ",
+  "description": "Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa",
   "date": "2025-12-31T23:59:59.000Z",
+  "status": "EM_ANDAMENTO",
   "priority": "ALTA",
   "contactId": "{{contactId}}",
   "categoryIds": ["{{categoryId}}"]
@@ -46,11 +47,14 @@ Authorization: Bearer {{token}}
 GET {{baseUrl}}/task
 Authorization: Bearer {{token}}
 ###
-@taskId =1675e780-f1e4-49ab-8e30-1a955474e13d
+@taskId =e3f1ff95-e573-495a-abb0-53285fdd13d5
 ### Get task by ID
 GET {{baseUrl}}/task/{{taskId}}
 Authorization: Bearer {{token}}
 
+### Get all tasks cordinates
+GET {{baseUrl}}/task/cordinates
+Authorization: Bearer {{token}}
 ### Update a task
 PUT {{baseUrl}}/task/{{taskId}}
 Content-Type: application/json
