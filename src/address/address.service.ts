@@ -28,6 +28,20 @@ export class AddressService {
         return await this.findAddress(id);
     }
 
+    async update(id: string, data: any) {
+        await this.findAddress(id);
+        if (data.cityId) {
+            await this.findCity(data.cityId);
+        }
+        return this.prismaService.address.update({
+            where: { id },
+            data: {
+                ...data,
+                updatedAt: new Date(),
+            }
+        })
+    }
+
     async delete(id: string) {
         await this.findAddress(id);
         await this.prismaService.address.delete({

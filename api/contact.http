@@ -28,7 +28,7 @@ Content-Type: application/json
   "phone": "+55 79 99876-5432",
   "dateOfBirth": "2002-04-15",
   "education": "SUPERIOR_INCOMPLETO",
-  "addressId": "5558eecc-9b4c-4925-8511-a71fced87411"
+  "addressId": "117ff040-dd11-4477-a5f0-8125b704df94"
 }
 
 ### Buscar contatos

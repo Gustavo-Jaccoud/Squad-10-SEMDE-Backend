@@ -26,11 +26,19 @@ export class TaskController {
     return new ApiResponse('Tasks retrieved successfully', tasks);
   }
 
+  @Get('cordinates')
+  async getCordinates() {
+    const cordinates = await this.taskService.getAllCoordinates();
+    return new ApiResponse('Task coordinates retrieved successfully', cordinates);
+  }
+  
   @Get(':id')
   async getById(@Param('id') id: string) {
     const task = await this.taskService.getById(id);
     return new ApiResponse('Task retrieved successfully', task);
   }
+
+  
 
   @Put(':id')
   async update(@Param('id') id: string, @Body() updateTaskDto: UpdateTaskDto,

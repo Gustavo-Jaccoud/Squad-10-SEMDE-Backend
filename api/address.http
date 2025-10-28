@@ -9,9 +9,9 @@ Content-Type: application/json
   "email": "gustavo@example.com",
   "password": "senha123"
 }
-
+###
 @token = {{ login.response.body.acessToken }}
-@cityId = da68a4f7-50db-481c-baf1-8247237c24be
+@cityId=f341f4a4-7f6e-4196-a06b-672bca3e3daa
 
 ### Criar endereço
 # @name createAddress
@@ -22,10 +22,10 @@ Content-Type: application/json
 {
   "street": "Avenida Paulista",
   "district": "Bela Vista",
-  "cityId": "947af659-e48f-454d-9c1c-14bbf0a80a6c",
+  "cityId": "f341f4a4-7f6e-4196-a06b-672bca3e3daa",
   "number": "1234",
-  "latitude": "-23.561684",
-  "longitude": "-46.655981"
+  "latitude": "-10.947247",
+  "longitude": "-37.073082"
 }
 
 ### Listar cidades
