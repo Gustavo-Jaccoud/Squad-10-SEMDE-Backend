@@ -1,0 +1,70 @@
+@baseUrl = http://localhost:3000/api
+
+### Login e extrair token automaticamente
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "gustavo3@example.com",
+  "password": "senha123"
+}
+
+###
+@token = {{ login.response.body.acessToken }}
+
+### create new adress
+# @name createAddress
+POST {{baseUrl}}/address
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "street": "Avenida Paulista",
+  "district": "Bela Vista",
+  "cityId": "f341f4a4-7f6e-4196-a06b-672bca3e3daa",
+  "number": "1234",
+  "latitude": "-10.947247",
+  "longitude": "-37.073082"
+}
+
+###
+@addressId ={{ createAddress.response.body.data.id }}
+### Create a new action
+# @name createAction
+POST {{baseUrl}}/action
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "TESTANDO TAREFA NOVA COM DESCRIÇÃO GRANDE ",
+  "description": "Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa Descrição da nova tarefa",
+  "date": "2025-12-31T23:59:59.000Z",
+  "status": "EM_ANDAMENTO",
+  "priority": "ALTA",
+  "addressId": "{{addressId}}"
+}
+
+### Get all actions
+GET {{baseUrl}}/action
+
+
+### Get action by ID
+# @name getActionById
+GET {{baseUrl}}/action/a77cebd8-b829-47cc-ae22-89db76718b2f
+Content-Type: application/json
+
+### Update action
+# @name updateAction
+PUT {{baseUrl}}/action/a77cebd8-b829-47cc-ae22-89db76718b2f
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "CONCLUIDO"
+}
+
+### Delete action
+# @name deleteAction
+DELETE {{baseUrl}}/action/a77cebd8-b829-47cc-ae22-89db76718b2f
+Content-Type: application/json

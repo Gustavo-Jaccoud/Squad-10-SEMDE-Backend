@@ -1,4 +1,4 @@
-import { Body, Controller, Post, Req } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put, Req } from '@nestjs/common';
 import { ActionService } from './action.service';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { Role } from '@prisma/client';
@@ -19,9 +19,28 @@ export class ActionController {
         return new ApiResponse('Action created successfully', action, 201);
     }
 
+    @Get()
     async getAll() {
         const actions = await this.actionService.getAll();
         return new ApiResponse('Actions retrieved successfully', actions);
+    }
+
+    @Get(':id')
+    async getById(@Param('id') id: string) {
+        const action = await this.actionService.getById(id);
+        return new ApiResponse('Action retrieved successfully', action);
+    }
+
+    @Put(':id')
+    async update(@Param('id') id: string, @Body() updateActionDto) {
+        const action = await this.actionService.update(id, updateActionDto);
+        return new ApiResponse('Action updated successfully', action);
+    }
+
+    @Delete(':id')
+    async delete(@Param('id') id: string) {
+        await this.actionService.delete(id);
+        return new ApiResponse('Action deleted successfully', [], 204);
     }
         
 
