@@ -1,7 +1,7 @@
 import { BadRequestException, Body, Controller, Delete, Get, Param, Post, Req, Put } from '@nestjs/common';
 import { ContactService } from './contact.service';
-import { ApiResponse } from 'src/common/dtos/response.dto';
-import { Roles } from 'src/auth/decorators/roles.decorator';
+import { ApiResponse } from '../common/dtos/response.dto';
+import { Roles } from '../auth/decorators/roles.decorator';
 import { ContactDto } from './dtos/contact.dto';
 import { ContactUpdateDto } from './dtos/contact.update.dto';
 

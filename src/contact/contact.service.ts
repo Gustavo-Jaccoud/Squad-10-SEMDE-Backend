@@ -1,5 +1,5 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { PrismaService } from '../prisma/prisma.service';
 import { ContactDto } from './dtos/contact.dto';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/binary';
 import { randomUUID, UUID } from 'crypto';

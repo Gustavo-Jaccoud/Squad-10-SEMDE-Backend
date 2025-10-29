@@ -4,7 +4,7 @@ import { RegisterDto } from './dtos/register.dto';
 import { AuthService } from './auth.service';
 import { Role } from '@prisma/client';
 import { Roles } from './decorators/roles.decorator';
-import { ApiResponse } from 'src/common/dtos/response.dto';
+import { ApiResponse } from '../common/dtos/response.dto';
 
 @Controller('auth')
 export class AuthController {
