@@ -1,0 +1,2 @@
+@baseUrl = http://localhost:3000/api
+GET {{baseUrl}}/ai/ask?q=qual email desses usuarios?

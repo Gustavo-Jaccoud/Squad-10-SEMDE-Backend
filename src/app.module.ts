@@ -13,9 +13,10 @@ import { ContactModule } from './contact/contact.module';
 import { CategoryModule } from './category/category.module';
 import { TaskModule } from './task/task.module';
 import { ActionModule } from './action/action.module';
+import { AiModule } from './ai/ai.module';
 
 @Module({
-  imports: [AuthModule, StateModule, CityModule, ParliamentaryModule, AdvisorModule, AddressModule, ContactModule, CategoryModule, TaskModule, ActionModule],
+  imports: [AuthModule, StateModule, CityModule, ParliamentaryModule, AdvisorModule, AddressModule, ContactModule, CategoryModule, TaskModule, ActionModule, AiModule],
   controllers: [],
   providers: [PrismaService,
     {
