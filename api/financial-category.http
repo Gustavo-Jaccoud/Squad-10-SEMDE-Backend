@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:3000/api
+### Login e extrair token automaticamente
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "gustavo@example.com",
+  "password": "senha123"
+}
+###
+@token = {{ login.response.body.acessToken }}
+
+### Criar categoria financeira usando o token do login anterior
+POST {{baseUrl}}/financial-category
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Despesas Gerais"
+}
+
+### Listar todos as categorias financeiras
+GET {{baseUrl}}/financial-category
+Authorization: Bearer {{token}}
+###
+@categoryId=6ecc24d4-1a00-46e0-8405-1e848b54c8e3
+### Buscar categoria específico
+GET {{baseUrl}}/financial-category/{{categoryId}}
+Authorization: Bearer {{token}}
+
+### Atualizar registro
+PUT {{baseUrl}}/financial-category/{{categoryId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "atualizado atualizada"
+}
+### Deletar registro
+DELETE {{baseUrl}}/financial-category/{{categoryId}}
+Authorization: Bearer {{token}}
