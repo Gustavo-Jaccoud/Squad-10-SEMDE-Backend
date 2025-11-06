@@ -1,6 +1,6 @@
-### Login para obter token
+### Login e extrair token automaticamente
 # @name login
-POST http://localhost:3000/api/auth/login
+POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
@@ -8,54 +8,71 @@ Content-Type: application/json
     "password": "senha123"
 }
 
-### Criar categoria financeira usando o token do login anterior
-POST http://localhost:3000/api/financial-category
+###
+@token = {{ login.response.body.acessToken }}
+
+### Listar todas as categorias financeiras
+GET {{baseUrl}}/financial-category
+Authorization: Bearer {{token}}
+
+### Criar categoria financeira
+POST {{baseUrl}}/financial-category
 Content-Type: application/json
-Authorization: Bearer {{login.response.body.data.token}}
+Authorization: Bearer {{token}}
 
 {
     "name": "Despesas Gerais"
 }
 
-### Criar categoria financeira (alternativa)
-POST http://localhost:3000/api/financial-category
+### Buscar categoria financeira por ID
+@categoryId = 2f13bf85-2da9-4729-be17-6f58526a9977
+GET {{baseUrl}}/financial-category/{{categoryId}}
+Authorization: Bearer {{token}}
+
+### Atualizar categoria financeira
+PUT {{baseUrl}}/financial-category/{{categoryId}}
 Content-Type: application/json
-Authorization: Bearer {{login.response.body.data.token}}
+Authorization: Bearer {{token}}
 
 {
-    "name": "Despesas Gerais"
+    "name": "Despesas Administrativas"
 }
+
+### Deletar categoria financeira
+DELETE {{baseUrl}}/financial-category/{{categoryId}}
+Authorization: Bearer {{token}}
 
 ### Criar registro financeiro
-POST http://localhost:3000/api/financial
+POST {{baseUrl}}/financial
 Content-Type: application/json
-Authorization: Bearer {{login.response.body.data.token}}
+Authorization: Bearer {{token}}
 
 {
-    "financialCategoryId": "id_da_categoria_criada",
+    "financialCategoryId": "{{categoryId}}",
     "description": "Compra de material de escritório",
     "value": 150.50,
     "date": "2025-11-06T00:00:00.000Z"
 }
 
-### Listar todos os registros
-GET http://localhost:3000/api/financial
-Authorization: Bearer {{login.response.body.data.token}}
+### Listar todos os registros financeiros
+GET {{baseUrl}}/financial
+Authorization: Bearer {{token}}
 
-### Buscar registro específico
-GET http://localhost:3000/api/financial/id_do_registro
-Authorization: Bearer {{login.response.body.data.token}}
+### Buscar registro financeiro por ID
+@financialId = id_do_registro
+GET {{baseUrl}}/financial/{{financialId}}
+Authorization: Bearer {{token}}
 
-### Atualizar registro
-PUT http://localhost:3000/api/financial/id_do_registro
+### Atualizar registro financeiro
+PUT {{baseUrl}}/financial/{{financialId}}
 Content-Type: application/json
-Authorization: Bearer {{login.response.body.data.token}}
+Authorization: Bearer {{token}}
 
 {
-    "description": "Descrição atualizada",
+    "description": "Material de escritório atualizado",
     "value": 200.00
 }
 
-### Deletar registro
-DELETE http://localhost:3000/api/financial/id_do_registro
-Authorization: Bearer {{login.response.body.data.token}}
+### Deletar registro financeiro
+DELETE {{baseUrl}}/financial/{{financialId}}
+Authorization: Bearer {{token}}
