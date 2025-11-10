@@ -15,9 +15,10 @@ import { TaskModule } from './task/task.module';
 import { ActionModule } from './action/action.module';
 import { AiModule } from './ai/ai.module';
 import { FinancialCategoryModule } from './financial-category/financial-category.module';
+import { FinancialModule } from './financial/financial.module';
 
 @Module({
-  imports: [AuthModule, StateModule, CityModule, ParliamentaryModule, AdvisorModule, AddressModule, ContactModule, CategoryModule, TaskModule, ActionModule, AiModule, FinancialCategoryModule],
+  imports: [AuthModule, StateModule, CityModule, ParliamentaryModule, AdvisorModule, AddressModule, ContactModule, CategoryModule, TaskModule, ActionModule, AiModule, FinancialCategoryModule, FinancialModule],
   controllers: [],
   providers: [PrismaService,
     {
