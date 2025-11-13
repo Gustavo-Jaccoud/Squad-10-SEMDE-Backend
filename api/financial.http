@@ -1,0 +1,124 @@
+@baseUrl = http://localhost:3000/api### Login e extrair token automaticamente
+
+### Login e extrair token automaticamente# @name login
+
+# @name loginPOST {{baseUrl}}/auth/login
+
+POST {{baseUrl}}/auth/loginContent-Type: application/json
+
+Content-Type: application/json
+
+{
+
+{    "email": "gustavo3@example.com",
+
+  "email": "gustavo3@example.com",    "password": "senha123"
+
+  "password": "senha123"}
+
+}
+
+######
+
+@token = {{ login.response.body.acessToken }}@token = {{ login.response.body.acessToken }}
+
+
+
+### Criar registro financeiro### Listar todas as categorias financeiras
+
+POST {{baseUrl}}/financialGET {{baseUrl}}/financial-category
+
+Content-Type: application/jsonAuthorization: Bearer {{token}}
+
+Authorization: Bearer {{token}}
+
+### Criar categoria financeira
+
+{POST {{baseUrl}}/financial-category
+
+    "financialCategoryId": "6ecc24d4-1a00-46e0-8405-1e848b54c8e3",Content-Type: application/json
+
+    "description": "Pagamento de serviços de consultoria",Authorization: Bearer {{token}}
+
+    "value": 2500.00,
+
+    "date": "2025-11-10T00:00:00.000Z"{
+
+}    "name": "Despesas Gerais"
+
+}
+
+### Listar todos os registros financeiros
+
+GET {{baseUrl}}/financial### Buscar categoria financeira por ID
+
+Authorization: Bearer {{token}}@categoryId = 2f13bf85-2da9-4729-be17-6f58526a9977
+
+GET {{baseUrl}}/financial-category/{{categoryId}}
+
+### Buscar registro financeiro por IDAuthorization: Bearer {{token}}
+
+@financialId = id_do_registro
+
+GET {{baseUrl}}/financial/{{financialId}}### Atualizar categoria financeira
+
+Authorization: Bearer {{token}}PUT {{baseUrl}}/financial-category/{{categoryId}}
+
+Content-Type: application/json
+
+### Atualizar registro financeiroAuthorization: Bearer {{token}}
+
+PUT {{baseUrl}}/financial/{{financialId}}
+
+Content-Type: application/json{
+
+Authorization: Bearer {{token}}    "name": "Despesas Administrativas"
+
+}
+
+{
+
+    "description": "Consultoria jurídica - atualizado",### Deletar categoria financeira
+
+    "value": 3000.00DELETE {{baseUrl}}/financial-category/{{categoryId}}
+
+}Authorization: Bearer {{token}}
+
+
+
+### Deletar registro financeiro### Criar registro financeiro
+
+DELETE {{baseUrl}}/financial/{{financialId}}POST {{baseUrl}}/financial
+
+Authorization: Bearer {{token}}Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "financialCategoryId": "{{categoryId}}",
+    "description": "Compra de material de escritório",
+    "value": 150.50,
+    "date": "2025-11-06T00:00:00.000Z"
+}
+
+### Listar todos os registros financeiros
+GET {{baseUrl}}/financial
+Authorization: Bearer {{token}}
+
+### Buscar registro financeiro por ID
+@financialId = id_do_registro
+GET {{baseUrl}}/financial/{{financialId}}
+Authorization: Bearer {{token}}
+
+### Atualizar registro financeiro
+PUT {{baseUrl}}/financial/{{financialId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "description": "Material de escritório atualizado",
+    "value": 200.00
+}
+
+### Deletar registro financeiro
+DELETE {{baseUrl}}/financial/{{financialId}}
+Authorization: Bearer {{token}}
