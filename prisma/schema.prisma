@@ -51,7 +51,12 @@ enum Priority {
   ALTA
   URGENTE
 }
-//
+
+enum FinancialType {
+  ENTRADA
+  SAIDA
+}
+
 model User {
   id        String   @id @default(uuid()) @db.Uuid
   name      String
@@ -230,6 +235,7 @@ model Financial {
   financialCategoryId   String             @db.Uuid
   financialCategory     FinancialCategory  @relation(fields: [financialCategoryId], references: [id])
   description           String
+  type                  FinancialType
   value                 Float
   date                  DateTime
   createdAt             DateTime @default(now()) 

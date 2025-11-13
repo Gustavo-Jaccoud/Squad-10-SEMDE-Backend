@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { FinancialType } from '@prisma/client';
 import { Type } from 'class-transformer';
-import { IsDate, IsNumber, IsOptional, IsString, IsUUID } from 'class-validator';
+import { IsDate, IsEnum, IsNumber, IsOptional, IsString, IsUUID } from 'class-validator';
 
 export class FinancialUpdateDto {
     @ApiProperty()
@@ -18,6 +19,11 @@ export class FinancialUpdateDto {
     @IsNumber({}, { message: 'value deve ser um número' })
     @Type(() => Number)
     value?: number;
+
+    @ApiProperty()
+    @IsOptional()
+    @IsEnum(FinancialType, { message: 'type must be a valid FinancialType value' })
+    type?: FinancialType;
 
     @ApiProperty()
     @IsOptional()
