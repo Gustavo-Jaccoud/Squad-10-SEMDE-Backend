@@ -4,6 +4,8 @@ import { ContactDto } from './dtos/contact.dto';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/binary';
 import { randomUUID, UUID } from 'crypto';
 import { ContactUpdateDto } from './dtos/contact.update.dto';
+import { Role } from '@prisma/client';
+import { CityController } from '../city/city.controller';
 
 @Injectable()
 export class ContactService {
@@ -28,20 +30,84 @@ export class ContactService {
         return this.prismaService.contact.findMany()
     }
 
+    async getDistricts(userId: string, role: Role) {
+        var parliamentaryId;
+        if (role === Role.ADVISOR) {
+            const advisor = await this.findAdvisor(userId);
+            parliamentaryId = advisor.parliamentaryId;
+        }
+        else if (role === Role.PARLIAMENTARY) {
+            const parliamentary = await this.findParliamentary(userId);
+            parliamentaryId = parliamentary.id;
+        }
+        else {
+            return [];
+        }
+        const advisorContactsAdresses = await this.prismaService.contact.findMany({
+            where: {
+                advisor: {
+                    parliamentaryId: parliamentaryId,
+                },
+            },
+            select: {
+                address: {
+                    select: {
+                        district: true,
+                        city: {
+                            select: {
+                                name: true,
+                                state: {
+                                    select: {
+                                        name: true,
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        });
+        const groupedDistricts: any = {};
+        for (const contact of advisorContactsAdresses) {
+            const cityName = contact.address.city.name;
+            const stateName = contact.address.city.state.name;
+            const districtName = contact.address.district;
+
+            const key = `${districtName}-${cityName}-${stateName}`;
+
+            if (!groupedDistricts[key]) {
+                groupedDistricts[key] = {
+                    district: districtName,
+                    city: cityName,
+                    state: stateName,
+                    count: 0,
+                };
+            }
+            groupedDistricts[key].count += 1;
+        }
+
+        const amountDistricts = advisorContactsAdresses.length;
+        const result = Object.values(groupedDistricts).map((i: any) => ({
+            ...i,
+            percentage: Number(((i.count / amountDistricts) * 100).toFixed(2)),
+        }));
+        return result;
+    }
+
     async getById(contactId: string) {
         return this.findContact(contactId);
     }
 
     async update(contactId: string, data: ContactUpdateDto) {
         await this.findContact(contactId);
-        if (data.addressId){
+        if (data.addressId) {
             await this.findAddress(data.addressId);
         }
         return this.prismaService.contact.update({
             where: { id: contactId },
             data: {
                 ...data,
-                updatedAt: new Date() 
+                updatedAt: new Date()
             }
         })
     }
@@ -117,5 +183,27 @@ export class ContactService {
             throw new NotFoundException('advisor not found');
         };
         return advisor;
+    }
+
+    private async findParliamentary(userId: string) {
+        var parliamentary;
+        try {
+            parliamentary = await this.prismaService.parliamentary.findUnique({
+                where: { userId: userId },
+            });
+
+        } catch (error) {
+            if (
+                error instanceof PrismaClientKnownRequestError &&
+                error.code === 'P2023'
+            ) {
+                throw new BadRequestException('Invalid userId format');
+            }
+            throw error;
+        }
+        if (!parliamentary) {
+            throw new NotFoundException('parliamentary not found');
+        };
+        return parliamentary;
     }
 }

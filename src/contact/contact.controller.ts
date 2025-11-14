@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Delete, Get, Param, Post, Req, Put } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, Param, Post, Req, Put, Logger } from '@nestjs/common';
 import { ContactService } from './contact.service';
 import { ApiResponse } from '../common/dtos/response.dto';
 import { Roles } from '../auth/decorators/roles.decorator';
@@ -24,6 +24,17 @@ export class ContactController {
         return new ApiResponse(
             "Contacts retrieved",
             await this.contactService.getAll()
+        );
+    }
+
+    @Roles('ADVISOR', 'PARLIAMENTARY', 'ADMIN')
+    @Get("districts")
+    async getDistricts(@Req() req) {
+        const userId = req.user.id;
+        const role = req.user.role;
+        return new ApiResponse(
+            "Districts retrieved",
+            await this.contactService.getDistricts(userId, role)
         );
     }
 

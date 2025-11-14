@@ -35,6 +35,9 @@ Content-Type: application/json
 GET {{baseUrl}}/contact
 Authorization: Bearer {{token}}
 
+### Buscar contatos bairros
+GET {{baseUrl}}/contact/districts
+Authorization: Bearer {{token}}
 ### Buscar contato por ID
 GET {{baseUrl}}/contact/c0333753-64cb-4cab-b71b-85597f5fae67
 Authorization: Bearer {{token}}
