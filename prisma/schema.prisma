@@ -176,6 +176,7 @@ model Category {
   updatedAt DateTime @updatedAt
 
   tasks Task[] @relation("TaskCategories")
+  actions Action[]
 
   @@map("category")
 }
@@ -209,6 +210,8 @@ model Action {
   date            DateTime
   status          Status   @default(PENDENTE)
   priority        Priority
+  categoryId      String   @db.Uuid
+  category        Category @relation(fields: [categoryId], references: [id])
   addressId       String   @db.Uuid
   address         Address  @relation(fields: [addressId], references: [id])
   createdAt       DateTime @default(now())

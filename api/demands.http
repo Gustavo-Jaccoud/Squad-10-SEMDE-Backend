@@ -1,0 +1,36 @@
+@baseUrl = http://localhost:3000/api
+### Login e extrair token automaticamente
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "gustavo3@example.com",
+  "password": "senha123"
+}
+###
+@token = {{ login.response.body.acessToken }}
+
+### buscar demandas
+GET {{baseUrl}}/demands
+Authorization: Bearer {{token}}
+
+###
+POST {{baseUrl}}/demands/action
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Ação de Teste",
+  "description": "Descrição da ação de teste",
+  "date": "2024-12-31T23:59:59.000Z",
+  "status": "PENDENTE",
+  "priority": "ALTA",
+  "categoryId": "2f13bf85-2da9-4729-be17-6f58526a9977",
+  "street": "Rua Exemplo",
+  "number": "123",
+  "district": "Bairro Exemplo",
+  "cityId": "224bd3f1-2a3a-43bd-9a64-864e30438fab",
+  "latitude": -23.55052,
+  "longitude": -46.633308
+}

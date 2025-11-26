@@ -31,4 +31,8 @@ export class CreateActionDto {
     @ApiProperty()
     @IsUUID("4", { message: "addressId must be a valid UUID" })
     addressId: string;
+
+     @ApiProperty()
+    @IsUUID('4', { each: true, message: 'categoryId must be a valid UUID' })
+    categoryId: string;
 }
