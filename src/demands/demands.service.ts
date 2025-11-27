@@ -15,7 +15,7 @@ export class DemandsService {
     async getAll(userId: string, userRole: string) {
 
         var tasks: Task[];
-        var acttions: Action[];
+        var actions: Action[];
 
         if (userRole === 'ADVISOR') {
             const advisor = await this.findAdvisor(userId);
@@ -51,79 +51,80 @@ export class DemandsService {
                 type: 'TASK'
 
             }));
-            acttions = await this.prismaService.action.findMany({
+            actions = await this.prismaService.action.findMany({
                 where: {
                     parliamentaryId: parliamentary.id,
                 },
             });
 
-            acttions = acttions.map(acttion => ({
+            actions = actions.map(acttion => ({
                 ...acttion,
                 type: 'ACTION'
 
             }));
 
-            return { tasks, acttions };
+            return { tasks, actions };
         }
 
     }
 
- async createAction(createActionCompleteDto: CreateActionCompleteDto, userId: string) {
-    try {
-        return await this.prismaService.$transaction(async (tx) => {
+    async createAction(createActionCompleteDto: CreateActionCompleteDto, userId: string) {
+        try {
+            return await this.prismaService.$transaction(async (tx) => {
 
-            // Find parliamentary
-            const parliamentary = await this.findParliamentary(userId);
-            if (!parliamentary) {
-                throw new BadRequestException('Parliamentary not found.');
+                // Find parliamentary
+                const parliamentary = await this.findParliamentary(userId);
+                if (!parliamentary) {
+                    throw new BadRequestException('Parliamentary not found.');
+                }
+
+                // Create address first
+                const address = await tx.address.create({
+                    data: {
+                        street: createActionCompleteDto.street,
+                        district: createActionCompleteDto.district,
+                        cityId: createActionCompleteDto.cityId,
+                        number: createActionCompleteDto.number,
+                        latitude: createActionCompleteDto.latitude,
+                        longitude: createActionCompleteDto.longitude,
+                    },
+                });
+
+                // Create action
+                const action = await tx.action.create({
+                    data: {
+                        title: createActionCompleteDto.title,
+                        description: createActionCompleteDto.description,
+                        date: createActionCompleteDto.date,
+                        status: createActionCompleteDto.status,
+                        priority: createActionCompleteDto.priority,
+                        categoryId: createActionCompleteDto.categoryId,
+                        parliamentaryId: parliamentary.id,
+                        addressId: address.id,
+                    },
+                });
+
+                return action;
+            });
+
+        } catch (error) {
+            console.error('Error creating action:', error);
+
+            // Prisma error (invalid input, FK constraint, unique constraint, etc.)
+            if (error.code) {
+                throw new BadRequestException(
+                    "Failed to create action"
+                );
             }
 
-            // Create address first
-            const address = await tx.address.create({
-                data: {
-                    street: createActionCompleteDto.street,
-                    district: createActionCompleteDto.district,
-                    cityId: createActionCompleteDto.cityId,
-                    number: createActionCompleteDto.number,
-                    latitude: createActionCompleteDto.latitude,
-                    longitude: createActionCompleteDto.longitude,
-                },
-            });
-
-            // Create action
-            const action = await tx.action.create({
-                data: {
-                    title: createActionCompleteDto.title,
-                    description: createActionCompleteDto.description,
-                    date: createActionCompleteDto.date,
-                    status: createActionCompleteDto.status,
-                    priority: createActionCompleteDto.priority,
-                    categoryId: createActionCompleteDto.categoryId,
-                    parliamentaryId: parliamentary.id,
-                    addressId: address.id,
-                },
-            });
-
-            return action;
-        });
-
-    } catch (error) {
-        console.error('Error creating action:', error);
-
-        // Prisma error (invalid input, FK constraint, unique constraint, etc.)
-        if (error.code) {
-            throw new BadRequestException(
-                "Failed to create action"
+            // Unexpected error
+            throw new InternalServerErrorException(
+                'Unable to create the action at this time. Please try again later.'
             );
         }
-
-        // Unexpected error
-        throw new InternalServerErrorException(
-            'Unable to create the action at this time. Please try again later.'
-        );
     }
-}
 
+    async updateAction(id: string, updateActionDto: any) {
 
     private async findAdvisor(userId: string) {
         var advisor;
