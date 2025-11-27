@@ -2,7 +2,6 @@ import { Body, Controller, Get, Post, Put, Req, Param } from '@nestjs/common';
 import { DemandsService } from './demands.service';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { ApiResponse } from '../common/dtos/response.dto';
-import { CreateActionDto } from '../action/dtos/create.action.dto';
 import { CreateActionCompleteDto } from './dtos/create.action.complete';
 import { UpdateActionCompleteDto } from './dtos/update.action.complete';
 import { Role } from '@prisma/client';

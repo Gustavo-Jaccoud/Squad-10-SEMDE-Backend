@@ -2,13 +2,14 @@
 import { Injectable } from '@nestjs/common';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { Client } from 'pg';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class AiService {
   private model;
   private db;
 
-  constructor() {
+  constructor(private readonly prismaService: PrismaService) {
     const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY || '');
     this.model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
 
@@ -18,7 +19,11 @@ export class AiService {
     this.db.connect();
   }
 
-  async ask(query: string, parliamentaryId: string) {
+  async ask(query: string, userId: string) {
+    // 0️⃣ Pega o parlamentarId do userId
+    const parliamentary = await this.prismaService.parliamentary.findUnique({
+      where: { userId },
+    });
 
     // 📌 SCHEMA DESCRITO COMPLETAMENTE (SEM TABELA USER)
     const schemaDescription = `
@@ -42,7 +47,7 @@ Você é um assistente especializado em gerar SQL SEGURO para PostgreSQL.
    exceto se o usuário pedir explicitamente. Mesmo assim, preferir mascarar.
 
 4. ✔ TODA consulta deve ser limitada ao parlamentar autenticado:
-     WHERE parliamentary.id = '${parliamentaryId}'
+     WHERE parliamentary.id = '${parliamentary?.id}'
      ou via joins equivalentes.
 
 5. ✔ Não retornar dados de outros parlamentares.

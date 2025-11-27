@@ -3,9 +3,6 @@ import { PrismaService } from '../prisma/prisma.service';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/binary';
 import { Action, Task } from '@prisma/client';
 import { CreateActionCompleteDto } from './dtos/create.action.complete';
-import { find } from 'rxjs';
-import { AddressService } from '../address/address.service';
-import { ActionService } from '../action/action.service';
 import { UpdateActionCompleteDto } from './dtos/update.action.complete';
 
 @Injectable()
