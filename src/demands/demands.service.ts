@@ -6,6 +6,7 @@ import { CreateActionCompleteDto } from './dtos/create.action.complete';
 import { find } from 'rxjs';
 import { AddressService } from '../address/address.service';
 import { ActionService } from '../action/action.service';
+import { UpdateActionCompleteDto } from './dtos/update.action.complete';
 
 @Injectable()
 export class DemandsService {
@@ -124,7 +125,84 @@ export class DemandsService {
         }
     }
 
-    async updateAction(id: string, updateActionDto: any) {
+    async updateAction(updateActionDto: UpdateActionCompleteDto, userId: string, actionId: string) {
+        try {
+            return await this.prismaService.$transaction(async (tx) => {
+
+                // Find parliamentary
+                const parliamentary = await this.findParliamentary(userId);
+                if (!parliamentary) {
+                    throw new BadRequestException('Parliamentary not found.');
+                }
+
+                // Verify action exists and belongs to parliamentary
+                const existingAction = await tx.action.findFirst({
+                    where: {
+                        id: actionId,
+                        parliamentaryId: parliamentary.id,
+                    },
+                    include: {
+                        address: true,
+                    },
+                });
+
+                if (!existingAction) {
+                    throw new NotFoundException('Action not found.');
+                }
+
+                // Update address if provided
+                let addressId = existingAction.addressId;
+                if (updateActionDto.street || updateActionDto.district || updateActionDto.cityId || updateActionDto.number || updateActionDto.latitude || updateActionDto.longitude) {
+                    await tx.address.update({
+                        where: { id: existingAction.addressId },
+                        data: {
+                            street: updateActionDto.street ?? existingAction.address.street,
+                            district: updateActionDto.district ?? existingAction.address.district,
+                            cityId: updateActionDto.cityId ?? existingAction.address.cityId,
+                            number: updateActionDto.number ?? existingAction.address.number,
+                            latitude: updateActionDto.latitude ?? existingAction.address.latitude,
+                            longitude: updateActionDto.longitude ?? existingAction.address.longitude,
+                        },
+                    });
+                }
+
+                // Update action
+                const action = await tx.action.update({
+                    where: { id: actionId },
+                    data: {
+                        title: updateActionDto.title ?? existingAction.title,
+                        description: updateActionDto.description ?? existingAction.description,
+                        date: updateActionDto.date ?? existingAction.date,
+                        status: updateActionDto.status ?? existingAction.status,
+                        priority: updateActionDto.priority ?? existingAction.priority,
+                        categoryId: updateActionDto.categoryId ?? existingAction.categoryId,
+                    },
+                });
+
+                return action;
+            });
+
+        } catch (error) {
+            console.error('Error updating action:', error);
+
+            if (error instanceof NotFoundException || error instanceof BadRequestException) {
+                throw error;
+            }
+
+            // Prisma error (invalid input, FK constraint, unique constraint, etc.)
+            if (error.code) {
+                throw new BadRequestException(
+                    "Failed to update action"
+                );
+            }
+
+            // Unexpected error
+            throw new InternalServerErrorException(
+                'Unable to update the action at this time. Please try again later.'
+            );
+        }
+    }
+    
 
     private async findAdvisor(userId: string) {
         var advisor;
