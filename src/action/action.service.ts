@@ -31,7 +31,11 @@ export class ActionService {
             where: { id },
             include: {
                 address: true,
+                category: {
+                    select: {
+                        name: true,
             }
+        }}
         });
         if (!action) {
             throw new NotFoundException(`Action with ID "${id}" not found`);
