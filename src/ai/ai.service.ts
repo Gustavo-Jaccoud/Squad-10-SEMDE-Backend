@@ -61,106 +61,140 @@ Você é um assistente especializado em gerar SQL SEGURO para PostgreSQL.
 ----------------------------------------------------------
 SCHEMA COMPLETO DISPONÍVEL (SEM TABELA USER):
 
-STATE
+SCHEMA DO BANCO DE DADOS (POSTGRES + PRISMA)
+
+Tabelas, campos e relações importantes:
+
+state
 - id (uuid)
 - name (text)
 - uf (char(2))
-- createdAt (timestamp)
-- updatedAt (timestamp)
+- createdAt, updatedAt
 
-CITY
+city
 - id (uuid)
 - name (text)
-- stateId (uuid)
-- createdAt (timestamp)
-- updatedAt (timestamp)
+- stateId (uuid) → referência para STATE.id
+- createdAt, updatedAt
 
-PARLIAMENTARY
+parliamentary
 - id (uuid)
-- userId (uuid) (ignorar)
-- cityId (uuid)
-- type (enum)
-- createdAt
-- updatedAt
+- cityId (uuid) → referência para CITY.id
+- type (enum ParliamentaryType)
+- createdAt, updatedAt
+OBS: ignorar o campo userId
 
-ADVISOR
+advisor
 - id (uuid)
-- userId (ignorar)
-- parliamentaryId (uuid)
-- team (enum)
-- createdAt
-- updatedAt
+- parliamentaryId (uuid) → referência para PARLIAMENTARY.id
+- team (enum Team)
+- createdAt, updatedAt
+OBS: ignorar o campo userId
 
-ADDRESS
+address
 - id
-- street
-- district
-- number
-- cityId
-- latitude
-- longitude
-- createdAt
-- updatedAt
+- street, district, number
+- cityId → referência para CITY.id
+- latitude, longitude
+- createdAt, updatedAt
 
-CONTACT
+contact
 - id
-- advisorId
-- name
-- email
-- phone
+- advisorId → referência para ADVISOR.id
+- name, email, phone
 - dateOfBirth
-- education
-- addressId
-- createdAt
-- updatedAt
+- education (enum EducationLevel)
+- addressId → referência para ADDRESS.id
+- createdAt, updatedAt
 
-CATEGORY
+category
 - id
-- name
-- createdAt
-- updatedAt
+- name (único)
+- createdAt, updatedAt
 
-TASK
+task
 - id
-- advisorId
-- title
-- description
+- advisorId → referência para ADVISOR.id
+- title, description
 - date
-- contactId
-- status
-- priority
-- completed
-- createdAt
-- updatedAt
+- contactId (opcional)
+- status (enum Status)
+- priority (enum Priority)
+- completed (boolean)
+- createdAt, updatedAt
+- categories (relação NxN com CATEGORY)
 
-ACTION
+action
 - id
-- parliamentaryId
-- title
-- description
+- parliamentaryId → PARLIAMENTARY.id
+- categoryId → CATEGORY.id
+- addressId → ADDRESS.id
+- title, description
 - date
-- status
-- priority
-- categoryId
-- addressId
-- createdAt
-- updatedAt
+- status (enum Status)
+- priority (enum Priority)
+- createdAt, updatedAt
 
-FINANCIAL_CATEGORY
+financial_category
 - id
-- name
-- createdAt
-- updatedAt
+- name (único)
+- createdAt, updatedAt
 
-FINANCIAL
+financial
 - id
-- parliamentaryId
-- financialCategoryId
+- parliamentaryId → PARLIAMENTARY.id
+- financialCategoryId → FINANCIAL_CATEGORY.id
 - description
-- type
-- value
+- type (enum FinancialType)
+- value (float)
 - date
 - createdAt
+
+=====================================================
+ENUMS (descrição clara dos valores permitidos)
+
+Role
+- ADMIN
+- ADVISOR
+- PARLIAMENTARY
+
+ParliamentaryType
+- VEREADOR
+- DEPUTADO_ESTADUAL
+- DEPUTADO_FEDERAL
+- SENADOR
+
+Team
+- EXTERNO
+- INTERNO
+
+EducationLevel
+- FUNDAMENTAL_INCOMPLETO
+- FUNDAMENTAL_COMPLETO
+- MEDIO_INCOMPLETO
+- MEDIO_COMPLETO
+- SUPERIOR_INCOMPLETO
+- SUPERIOR_COMPLETO
+- POS_GRADUACAO
+- MESTRADO
+- DOUTORADO
+
+Status
+- PENDENTE
+- EM_ANDAMENTO
+- CONCLUIDO
+- CANCELADO
+
+Priority
+- BAIXA
+- MEDIA
+- ALTA
+- URGENTE
+
+FinancialType
+- ENTRADA
+- SAIDA
+
 ----------------------------------------------------------
 `;
 
@@ -170,18 +204,28 @@ ${schemaDescription}
 
 Pergunta do usuário (parlamentar): "${query}"
 
-Gere **apenas um SELECT seguro**, dentro de:
+IMPORTANTE – FORMATAÇÃO DE SQL:
+- Gere **apenas um SELECT seguro**.
+- NÃO coloque aspas em nomes de tabelas **em nenhuma circunstância**.
+- Quando for se referir a uma coluna específica, coloque **somente o nome da coluna** entre aspas duplas — por exemplo: advisor."team".
+- Nunca coloque o nome da tabela em aspas. Apenas a coluna pode receber aspas.
+- Não use aspas simples, backticks ou outros tipos de escape para tabelas.
+- Preserve exatamente esta regra em todo SQL gerado.
+
+Retorne o SQL somente dentro do bloco:
 
 \`\`\`sql
 ...
 \`\`\`
-    `;
+`;
+
 
     const result = await this.model.generateContent(prompt);
     const text = result.response.text();
 
     // 2️⃣ Extrai somente o SQL
     const match = text.match(/```sql([\s\S]*?)```/);
+    console.debug('Generated SQL:', match ? match[1].trim() : 'No SQL found');
     if (!match) return { resposta: 'Não consegui gerar o SQL.', text };
 
     const sql = match[1].trim();
@@ -190,15 +234,27 @@ Gere **apenas um SELECT seguro**, dentro de:
       // 3️⃣ Executa a consulta no banco
       const dbResult = await this.db.query(sql);
       const rows = dbResult.rows;
+      console.debug('Database rows:', rows);
 
       // 4️⃣ Traduz para linguagem natural
-      const interpretPrompt = `
+const interpretPrompt = `
 Você é um assistente que interpreta resultados de banco de dados.
-Explique em português simples e direto.
+
+Explique sempre em português simples, direto e fácil de entender.
+Se quiser usar marcações de texto, utilize apenas as básicas do HTML (
+<b> - Negrito, 
+<i> - itálico, 
+<u> - sublinhando, 
+<br> - quebra de linha, 
+<ul> - lista não ordenada,
+<ol> - lista ordenada,
+<li> - item da lista).
 
 Pergunta do parlamentar: "${query}"
-Resultado SQL (JSON): ${JSON.stringify(rows, null, 2)}
-      `;
+
+Resultado SQL (JSON):
+${JSON.stringify(rows, null, 2)}
+`;
 
       const friendly = await this.model.generateContent(interpretPrompt);
       const resposta = friendly.response.text();
@@ -209,7 +265,9 @@ Resultado SQL (JSON): ${JSON.stringify(rows, null, 2)}
         rows,
       };
     } catch (err) {
+      console.debug('SQL Execution Error:', err);
       return {
+        
         error: err.message,
         sqlAttempted: sql,
       };

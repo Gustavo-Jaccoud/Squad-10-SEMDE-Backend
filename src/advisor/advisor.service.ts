@@ -3,20 +3,37 @@ import { PrismaService } from '../prisma/prisma.service';
 import { AdvisorDto } from './dtos/advisor.dto';
 import { randomUUID } from 'crypto';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/binary';
+import { Role } from '@prisma/client';
+import { AuthService } from '../auth/auth.service';
 
 @Injectable()
 export class AdvisorService {
-    constructor(private readonly prismaService: PrismaService) { }
+    constructor(private readonly prismaService: PrismaService,
+        private readonly authService: AuthService,
+    ) { }
 
-    async create(data: AdvisorDto) {
+    async create(advisorDto: AdvisorDto) {
 
-        await this.findUser(data.userId);
+        const userData = {
+            email: advisorDto.email,
+            name: advisorDto.name,
+            role: Role.ADVISOR,
+            cpf: advisorDto.cpf,
+            password: advisorDto.password,
+        };
+        const user = await this.authService.register(userData)
 
-        await this.findParliamentary(data.parliamentaryId);
+        await this.findParliamentary(advisorDto.parliamentaryId);
+
+        const advisorData = {
+            userId: user.id,
+            parliamentaryId: advisorDto.parliamentaryId,
+            team: advisorDto.team,
+        }
 
         return this.prismaService.advisor.create({
             data: {
-                ...data,
+                ...advisorData,
                 id: randomUUID(),
                 createdAt: new Date(),
                 updatedAt: new Date(),
@@ -83,7 +100,7 @@ export class AdvisorService {
         return parliamentary;
     }
 
-        private async findAdvisor(advisorId: string) {
+    private async findAdvisor(advisorId: string) {
         var advisor;
         try {
             advisor = await this.prismaService.advisor.findUnique({
