@@ -1,4 +1,4 @@
-@baseUrl = http://localhost:3000/api
+@baseUrl =https://semde.vercel.app/api
 ### Login e extrair token automaticamente
 # @name login
 POST {{baseUrl}}/auth/login
