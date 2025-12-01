@@ -31,7 +31,11 @@ export class ActionService {
             where: { id },
             include: {
                 address: true,
+                category: {
+                    select: {
+                        name: true,
             }
+        }}
         });
         if (!action) {
             throw new NotFoundException(`Action with ID "${id}" not found`);
@@ -40,7 +44,7 @@ export class ActionService {
     }
 
 
-    async update(id: string, updateActionDto:UpdateActionDto) {
+    async update(id: string, updateActionDto: UpdateActionDto) {
         await this.findAction(id);
 
         return this.prismaService.action.update({
@@ -55,6 +59,23 @@ export class ActionService {
     async delete(id: string) {
         await this.findAction(id);
         return this.prismaService.action.delete({ where: { id } });
+    }
+
+    async getAllCoordinates() {
+        return this.prismaService.action.findMany({
+            select: {
+                id: true,
+                title: true,
+                date: true,
+                status: true,
+                address: {
+                    select: {
+                        latitude: true,
+                        longitude: true,
+                    },
+                },
+            },
+        });
     }
 
     private async findParliamentary(userId: string) {

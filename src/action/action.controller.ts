@@ -7,12 +7,12 @@ import { CreateActionDto } from './dtos/create.action.dto';
 
 @Controller('action')
 export class ActionController {
-    constructor(private readonly actionService: ActionService) {}
+    constructor(private readonly actionService: ActionService) { }
 
     @Roles(Role.PARLIAMENTARY)
     @Post()
     async create(@Body() createActionDto: CreateActionDto, @Req() req) {
-        if(!req.user){
+        if (!req.user) {
             throw new Error('User not found on request');
         }
         const action = await this.actionService.create(createActionDto, req.user.id);
@@ -23,6 +23,12 @@ export class ActionController {
     async getAll() {
         const actions = await this.actionService.getAll();
         return new ApiResponse('Actions retrieved successfully', actions);
+    }
+
+    @Get('cordinates')
+    async getCordinates() {
+        const cordinates = await this.actionService.getAllCoordinates();
+        return new ApiResponse('Task coordinates retrieved successfully', cordinates);
     }
 
     @Get(':id')
@@ -42,6 +48,6 @@ export class ActionController {
         await this.actionService.delete(id);
         return new ApiResponse('Action deleted successfully', [], 204);
     }
-        
+
 
 }

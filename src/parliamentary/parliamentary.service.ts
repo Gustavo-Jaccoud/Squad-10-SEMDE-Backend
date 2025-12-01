@@ -2,26 +2,38 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { randomUUID } from 'crypto';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library';
 import { PrismaService } from '../prisma/prisma.service';
+import { ParliamentaryDto } from './dtos/parliamentary.dto';
+import { Role } from '@prisma/client';
+import { AuthService } from '../auth/auth.service';
 
 @Injectable()
 export class ParliamentaryService {
-    constructor(private readonly prismaService: PrismaService) { }
+    constructor(private readonly prismaService: PrismaService,
+        private readonly authService: AuthService
+    ) { }
 
-    async create(data) {
+    async create(parliamentaryDto: ParliamentaryDto) {
 
-        const user = await this.findUser(data.userId);
+        const userData = {
+            email: parliamentaryDto.email,
+            name: parliamentaryDto.name,
+            role: Role.PARLIAMENTARY,
+            cpf: parliamentaryDto.cpf,
+            password: parliamentaryDto.password,
+        };
+        const user = await this.authService.register(userData)
 
-        if (!(user.role === "PARLIAMENTARY")) {
-            throw new BadRequestException('User is not a parliamentary');
-        }
+        await this.findCity(parliamentaryDto.cityId);
 
-        await this.findCity(data.cityId);
-
+        const parliamentaryData = {
+            userId: user.id,
+            cityId: parliamentaryDto.cityId,
+            type: parliamentaryDto.type,}
 
         try {
             const parliamentary = await this.prismaService.parliamentary.create({
                 data: {
-                    ...data,
+                    ...parliamentaryData,
                     id: randomUUID(),
                     createdAt: new Date(),
                     updatedAt: new Date(),
