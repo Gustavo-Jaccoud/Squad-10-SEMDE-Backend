@@ -7,7 +7,7 @@ import { LoginDto } from './dtos/login.dto';
 import { RegisterDto } from './dtos/register.dto';
 import { UserResponseDto } from './dtos/user.response.dto';
 import { JwtService } from '@nestjs/jwt';
-import { Role } from '@prisma/client';
+import { resetPasswordDto } from './dtos/resetPassword.dto';
 
 
 @Injectable()
@@ -78,4 +78,35 @@ export class AuthService {
                 } as UserResponseDto;
 
         }
+    async resetPassword(userid: string, resetPasswordDto: resetPasswordDto) {
+        if (resetPasswordDto.newPassword !== resetPasswordDto.confirmNewPassword) {
+            throw new UnauthorizedException('Passwords do not match');
+        }
+        
+        const user = await this.prismaService.user.findUnique({
+            where: {
+                id: userid,
+            },
+        });
+        if (!user) {
+            throw new UnauthorizedException('User not found');
+        }
+        const passwordMatch = await bcrypt.compare(resetPasswordDto.oldPassword, user.password);
+
+        if (!passwordMatch) {
+            throw new UnauthorizedException('Old password is incorrect');
+        }
+        const hashedPassword = await bcrypt.hash(resetPasswordDto.newPassword, 10);
+        await this.prismaService.user.update({
+            where: {
+                id: userid,
+            },
+            data: {
+                password: hashedPassword,
+                updatedAt: new Date(),
+            },
+        });
+        return;
+
+    }
 }

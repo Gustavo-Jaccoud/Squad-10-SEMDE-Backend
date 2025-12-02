@@ -53,6 +53,9 @@ export class DemandsService {
                 where: {
                     parliamentaryId: parliamentary.id,
                 },
+                include: {
+                    category: true,
+                }
             });
 
             actions = actions.map(acttion => ({
